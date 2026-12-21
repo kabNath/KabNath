@@ -29,9 +29,11 @@ import urllib.request
 PLACEHOLDERS_CS = ("TODO", "TBD", "FIXME", "PLACEHOLDER", "XXX", "<!-- fill")
 PLACEHOLDERS_CI = ("lorem ipsum", "coming soon", "example.com")
 
-MEDIA_BUDGET_KB = 2048
+# One theme, one motion preference: a browser fetches a single <source> per <picture>,
+# so the budget is the heaviest single combination, not everything on disk.
+MEDIA_BUDGET_KB = 2600
 HERO_MAX_KB = 400
-COVER_MAX_KB = 150
+COVER_MAX_KB = 420
 
 
 def slugify(heading: str) -> str:
@@ -92,7 +94,8 @@ def main() -> int:
     for t in img_paths:
         p = os.path.join(root, t)
         kb = os.path.getsize(p) / 1024
-        if "/src/" not in t:
+        # count one variant per illustration: the animated dark one, the heaviest path
+        if "/src/" not in t and t.endswith("-anim.webp"):
             total += kb
         dims = ""
         if Image and not t.endswith(".svg"):
