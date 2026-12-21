@@ -341,7 +341,7 @@ A systematic cross-asset allocation system, iterated under out-of-sample discipl
 
 <div align="center">
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=kabNath&show_icons=true&theme=react&hide_border=true&include_all_commits=true" alt="GitHub stats for kabNath" />
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=kabNath&show_icons=true&theme=react&hide_border=true" alt="GitHub stats for kabNath" />
 <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kabNath&layout=compact&theme=react&hide_border=true&langs_count=8" alt="Most used languages" />
 
 <img src="https://streak-stats.demolab.com?user=kabNath&theme=react&hide_border=true" alt="Contribution streak" />
