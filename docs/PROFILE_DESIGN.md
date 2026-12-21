@@ -116,66 +116,49 @@ which is the stated trade: an excellent desktop presentation for a workable phon
 
 ## The animations
 
-Twelve loops: eleven covers and the banner, each in a light and a dark variant, all
-960 × 560 (the banner 1600 × 420), 64 frames at 13 fps, a 4.9 s loop that returns to its
-first frame so the repeat is seamless.
+Twelve loops — the banner and eleven project covers — each in a light and a dark variant,
+plus a still of each for `prefers-reduced-motion: reduce`. Covers are 960 × 560 and 48
+frames; the banner is 1200 × 315 and 54 frames.
 
-They are rendered by `scripts/engine3d.py`, a small software renderer written for this:
-a look-at camera with a fitted focal length and principal point, quads depth-sorted by the
-painter's algorithm, a key light with a fill and a rim term, projected contact shadows
-blurred at full size, and an emissive pass bloomed at quarter size and added back. No
-Blender: the scenes are built from boxes, plates, grids and tubes, and a renderer that only
-has to draw those is faster to direct than a DCC file, reproducible from source, and small
-enough to re-render all twenty-four variants in one command.
+The covers are schematics rather than scenery. Each one names its project, carries an
+eyebrow for its domain, diagrams the actual path through the system in labelled blocks,
+and ends on a caption line that states that path in words: *Question → SQL / RAG →
+evidence-checked answer*, *Trace hashes → Merkle root → signed attestation*, *OFDM pilots →
+LS / MMSE → channel reconstruction*. Where a result is not a measurement the picture says
+so inside the frame — *Schematic grid*, *schematic compute*, *Synthetic MoE experiment*,
+*Conceptual execution replay · no comparative performance implied*.
 
-Each loop shows that project's own behaviour rather than generic motion — a query crossing
-Boussole's LLM, SQL, retrieval and verifier stages; a Merkle tree building upward in Vidimus
-and a signature closing it; a wavefront crossing CUDA's three matrices, one cell at a time,
-then a block, then a diagonal front. The static `-light` and dark stills are the same
-scene at t = 0, served to `prefers-reduced-motion: reduce`.
-
-`minimize_size=True` folds away frames the encoder judges identical, which is a useful
-check: a loop that survives as 20 frames of 64 was barely moving. That is how the CUDA
-scene was caught and rebuilt.
-
-Hierarchy comes from the grid itself. Paired cards share a row; the project that leads a
-section gets a `colspan="2"` row of its own. Where a section has an odd number of projects,
-the last one takes the full width, which is why Spec Conformance Agent, CAMoE and AI-Capital
-each close their section.
+The banner is a rotating 3-D network globe over a wave backdrop, labelled with three
+specialties. The rotation is real: vertices are transformed per frame, not a 2-D picture
+spun. It is pure white and borderless in both themes — the same two files are served to
+each — so it sits on the page rather than as a panel pasted onto it. It depicts research
+domains, not a deployed system, and names no project.
 
 ## Pipeline
 
 ```text
-scripts/iso.py                     isometric primitives: projection, solids, grids,
-                                   nodes, links, panel, auto-fit
-scripts/render_profile_assets.py   one scene function per project, plus the hero
-assets/profile/src/*.svg           generated SVG sources, kept for provenance
-assets/profile/*.webp              rendered output referenced by the README
+scripts/profile_motion/render_hero.py     the banner: 3-D globe, wave backdrop, labels
+scripts/profile_motion/render_motion.py   the eleven project schematics
+scripts/profile_motion/build_package.py   packages the rendered set
+scripts/profile_motion/descriptions.json  per-cover alt text and visual description
+scripts/profile_motion/hero-source/       the wave backdrop the banner composites over
+scripts/profile_motion/fonts/             Inter, Space Grotesk, DejaVu Sans Mono, with
+                                          their OFL and licence files
 ```
 
-Regenerate everything with:
-
-```bash
-python scripts/render_profile_assets.py --out assets/profile
-python scripts/render_profile_assets.py --only camoe      # one cover
-python scripts/render_profile_assets.py --check           # tool availability only
+```sh
+python3 -m pip install Pillow numpy scipy
+python3 scripts/profile_motion/render_hero.py
+python3 scripts/profile_motion/render_motion.py
 ```
 
-Requirements: Python 3.10+, `rsvg-convert` (librsvg) and Pillow with WebP. No network
-access, no paid service, no proprietary asset. Rendering runs SVG → PNG at 1440 px (2000 px
-for the hero) → WebP at quality 82–84.
+Everything is rendered from code with NumPy, SciPy and Pillow. No external logo, no
+screenshot, no generated image.
 
-### The auto-fit pass
-
-Each scene is drawn twice. The first pass runs on a unit-scale canvas purely to record the
-extent of the geometry; the second scales and offsets it to fill a target rectangle. Only
-the geometry is scaled — stroke widths and type sizes stay in absolute pixels — so a dense
-cover and a sparse one keep the same line weight and the set reads as one system.
-
-The vertical scale may drop to 0.52 of the horizontal one. That lowers the camera: the
-projection stays axonometric and every parallel stays parallel, but a diagonal flow can fill
-a wide card instead of shrinking to fit its own height. Background lattices are excluded
-from the extent, or the floor would decide the framing.
+The earlier pipeline — `render_profile_assets.py`, `scenes3d.py`, `engine3d.py` and
+`iso.py`, which drew isometric scenes — is removed rather than left in place. Two
+generators writing the same paths is a trap: the next person to run the old one would
+quietly overwrite this artwork. The history has them if they are ever wanted.
 
 ## Weight
 
