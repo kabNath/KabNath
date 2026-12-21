@@ -6,7 +6,7 @@
 
 # Wendenda Nathanael Kaboré
 
-**AI Engineer & Researcher** — LLM & agentic systems · GPU computing · ML systems · AI-native wireless
+**AI Engineer & Researcher** - LLM & agentic systems · GPU computing · ML systems · AI-native wireless
 
 I train, evaluate, optimise and ship AI systems end to end, and I publish the evidence that says how well they work.
 
