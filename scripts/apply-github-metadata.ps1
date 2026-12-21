@@ -68,10 +68,16 @@ $Bio = 'AI Engineer & Researcher — LLM & agentic systems, GPU computing, AI-na
 $Blog = 'https://huggingface.co/Nathan226'
 
 # --------------------------------------------------------------- merged branches
-# Deleted only after confirming each is fully contained in main.
+# Profile repository only. Nothing in vidimus or spec-conformance-agentic is touched by
+# this script: every branch there is kept while those projects are paused.
+#
+# Each branch below is deleted only if the API confirms it is 0 commits ahead of main at
+# the moment the script runs. design/animated-3d is listed for after its PR is merged; the
+# guard refuses it until then, so running this early is harmless.
 $MergedBranches = @(
-    @{ Repo = 'KabNath'; Branch = 'design/profile-3d' },
-    @{ Repo = 'KabNath'; Branch = 'fix/mobile-badge-widths' }
+    @{ Repo = 'KabNath'; Branch = 'design/profile-3d' },        # verified 0 ahead, 3 behind
+    @{ Repo = 'KabNath'; Branch = 'fix/mobile-badge-widths' },  # verified 0 ahead, 1 behind
+    @{ Repo = 'KabNath'; Branch = 'design/animated-3d' }        # 6 ahead until PR #5 merges
 )
 
 Assert-Gh
@@ -139,8 +145,8 @@ Write-Host @"
 == Left to do by hand ==
 
 Pinned repositories cannot be set from the CLI or the REST API; they go through a
-GraphQL mutation the CLI does not expose. Open https://github.com/kabNath, choose
-"Customize your pins", and select these six, in this order:
+GraphQL mutation the CLI does not expose. On https://github.com/kabNath, use
+"Customize your pins" and select these six, in this order:
 
    1. boussole-assistant-ventes
    2. spec-conformance-agentic

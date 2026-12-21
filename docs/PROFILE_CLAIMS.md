@@ -98,6 +98,7 @@ Every Space ships a `SHA256SUMS` manifest alongside its assets.
 | `Nathan226/Boussole-Dataset` | `verified`, viewer reports 4.45k rows |
 | PyPI `airan-phy-lab`, `federated-csi-feedback`, `camoe`, `frix` — all 0.1.0 | `verified`, author matches |
 | PyPI `vidimus` | `exclude` — held by an unrelated project. Fix prepared, see [`VIDIMUS_PACKAGING_AUDIT.md`](VIDIMUS_PACKAGING_AUDIT.md). The profile advertises no `pip install` for Vidimus. |
+| PyPI `vidimus-audit` | `exclude` — **not published.** The name was free when last checked (21 December 2026) and the distribution is built and tested, but the release is paused. Nothing in the profile may describe it as installable. |
 
 ### Repository health, from the GitHub API
 

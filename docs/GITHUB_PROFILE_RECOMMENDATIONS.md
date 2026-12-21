@@ -168,7 +168,10 @@ updated from ORCID rather than the other way round.
 1. **`vidimus` PyPI name.** The distribution name `vidimus` belongs to an unrelated project,
    so the documented `pip install vidimus` installs someone else's package. A fix is
    prepared on the branch `fix/pypi-distribution-name` in that repository — see
-   [`VIDIMUS_PACKAGING_AUDIT.md`](VIDIMUS_PACKAGING_AUDIT.md).
+   [`VIDIMUS_PACKAGING_AUDIT.md`](VIDIMUS_PACKAGING_AUDIT.md). Paused on 21 December 2026
+   and not merged: Vidimus and Spec Conformance Agent are being taken further before
+   release. Until then the profile advertises no `pip install` for Vidimus, which is
+   already the case, so nothing here is blocked by the pause.
 2. **`AI-Capital` has no recognised licence.** GitHub reports `NOASSERTION`, which means no
    licence file it can identify. Either add a licence, or state in the README that the code
    is published for reading only. As it stands, nobody knows what they may do with it, and
