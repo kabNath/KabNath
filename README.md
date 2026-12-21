@@ -2,11 +2,17 @@
 
 <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/hero.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-anim.webp"><img src="assets/profile/hero-anim-light.webp" width="100%" alt="Wendenda Nathanael Kaboré — AI Engineer and Researcher. An isometric diagram running left to right: datasets feeding a model, an agent routing to tools with a Merkle-tree attestation beneath it, and a GPU die feeding a stack of deployed services, over a faint lattice of wireless masts."></picture>
 
+# Wendenda Nathanael Kaboré
+
 </div>
 
 **AI Engineer & Researcher** - LLM & agentic systems · GPU computing · ML systems · AI-native wireless
 
 I train, evaluate, optimise and ship AI systems end to end, and I publish the evidence that says how well they work.
+
+[Hugging Face](https://huggingface.co/Nathan226) · [ORCID](https://orcid.org/0009-0006-8255-8711) · [LinkedIn](https://www.linkedin.com/in/wendenda-nathanael-kabore-87b7b3272/) · PhD candidate, National Taipei University of Technology · Taipei, Taiwan
+
+**Run my work in your browser, nothing to install —** [text-to-SQL inference](https://huggingface.co/spaces/Nathan226/Boussole-Demo) · [OFDM channel estimation](https://huggingface.co/spaces/Nathan226/airan-ofdm-static) · [federated CSI compression](https://huggingface.co/spaces/Nathan226/federated-csi-static) · [channel-aware routing](https://huggingface.co/spaces/Nathan226/camoe-static) · [execution cost](https://huggingface.co/spaces/Nathan226/frix-static)
 
 ---
 
@@ -30,6 +36,8 @@ I train, evaluate, optimise and ship AI systems end to end, and I publish the ev
 
 <a href="https://github.com/kabNath/boussole-assistant-ventes"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/boussole.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/boussole-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/boussole-anim.webp"><img src="assets/profile/projects/boussole-anim-light.webp" width="100%" alt="Boussole: a question enters a router that splits into a read-only SQL store and a hybrid retrieval index; both feed an evidence-validation gate that produces an answer with rows and citations, with two separate serving adapters below."></picture></a>
 
+### [Boussole](https://github.com/kabNath/boussole-assistant-ventes)
+
 Local-first BI copilot — the full lifecycle in one repository.
 
 ![LoRA](https://img.shields.io/badge/-LoRA-0EA5E9?style=flat-square)
@@ -51,6 +59,8 @@ Local-first BI copilot — the full lifecycle in one repository.
 <td width="50%" valign="top">
 
 <a href="https://github.com/kabNath/vidimus"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/vidimus.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/vidimus-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/vidimus-anim.webp"><img src="assets/profile/projects/vidimus-anim-light.webp" width="100%" alt="Vidimus: timestamped event chips on a baseline rise through a Merkle tree to a signed envelope, which an independent verifier checks across a dashed offline gap using a pinned trust key."></picture></a>
+
+### [Vidimus](https://github.com/kabNath/vidimus)
 
 A trust layer for agent and LLM evaluation.
 
@@ -77,6 +87,8 @@ A trust layer for agent and LLM evaluation.
 <div align="center">
 
 <a href="https://github.com/kabNath/spec-conformance-agentic"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/spec-conformance-agent.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/spec-conformance-agent-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/spec-conformance-agent-anim.webp"><img src="assets/profile/projects/spec-conformance-agent-anim-light.webp" width="48.5%" alt="Spec Conformance Agent: a stack of specification documents feeds a clause cross-reference graph, which feeds a verdict matrix whose rows are colour-coded as committed, cited or routed to human review."></picture></a>
+
+### [Spec Conformance Agent](https://github.com/kabNath/spec-conformance-agentic)
 
 </div>
 
@@ -115,6 +127,8 @@ An agentic conformance engine over 3GPP and O-RAN specific­a­tions, on a full 
 
 <a href="https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab-anim.webp"><img src="assets/profile/projects/gpu-ai-ran-phy-lab-anim-light.webp" width="100%" alt="GPU AI-RAN PHY Lab: a GPU package and die with lit compute tiles emits lanes of complex IQ data into an OFDM resource grid with a regular pilot pattern, which links out to three sector antenna masts."></picture></a>
 
+### [GPU AI-RAN PHY Lab](https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab)
+
 A whole PHY chain, CPU reference to CUDA, that you can run.
 
 ![CUDA](https://img.shields.io/badge/-CUDA%20C%2B%2B-4F46E5?style=flat-square&logo=nvidia&logoColor=white)
@@ -136,6 +150,8 @@ A whole PHY chain, CPU reference to CUDA, that you can run.
 <td width="50%" valign="top">
 
 <a href="https://github.com/kabNath/cuda-phy-channel-estimation"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/cuda-phy-channel-estimation.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/cuda-phy-channel-estimation-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/cuda-phy-channel-estimation-anim.webp"><img src="assets/profile/projects/cuda-phy-channel-estimation-anim-light.webp" width="100%" alt="Three matrix planes showing the optimisation path — scattered single-thread work, shared-memory tiles, then a fully covered vendor-library block — beside a stepped DRAM, L2 and SM memory hierarchy, with relative throughput standpipes."></picture></a>
+
+### [CUDA Channel Estimation](https://github.com/kabNath/cuda-phy-channel-estimation)
 
 A kernel-optim­isa­tion case study, and the judgement behind it.
 
@@ -161,6 +177,8 @@ A kernel-optim­isa­tion case study, and the judgement behind it.
 
 <a href="https://github.com/kabNath/sionna-link-adaptation-drl"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/sionna-link-adaptation-drl.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/sionna-link-adaptation-drl-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/sionna-link-adaptation-drl-anim.webp"><img src="assets/profile/projects/sionna-link-adaptation-drl-anim-light.webp" width="100%" alt="A base-station mast transmits to a mobile terminal across a varying channel; ACK and NACK chips return along a dashed feedback path to a rising staircase of modulation-and-coding steps, beside a schematic error-rate curve."></picture></a>
 
+### [Sionna Link Adaptation](https://github.com/kabNath/sionna-link-adaptation-drl)
+
 Deep RL against the industry baseline, scored honestly.
 
 ![PPO](https://img.shields.io/badge/-PPO-0D9488?style=flat-square)
@@ -182,6 +200,8 @@ Deep RL against the industry baseline, scored honestly.
 <td width="50%" valign="top">
 
 <a href="https://github.com/kabNath/federated-csi-feedback"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/federated-csi-feedback.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/federated-csi-feedback-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/federated-csi-feedback-anim.webp"><img src="assets/profile/projects/federated-csi-feedback-anim-light.webp" width="100%" alt="Four client terminals, each with its own local encoder and a visibly different channel signature, send updates along arcs converging on a central aggregation node, which broadcasts back and produces a reconstructed angular-delay CSI map."></picture></a>
+
+### [Federated CSI Feedback](https://github.com/kabNath/federated-csi-feedback)
 
 Federated compression, and the comparison that corrected itself.
 
@@ -208,6 +228,8 @@ Federated compression, and the comparison that corrected itself.
 <div align="center">
 
 <a href="https://github.com/kabNath/Camoe"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/camoe.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/camoe-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/camoe-anim.webp"><img src="assets/profile/projects/camoe-anim-light.webp" width="48.5%" alt="A router reading a channel-quality gauge chooses between a nearby local fallback expert and, across a long wireless hop, a cluster of larger remote specialist experts reached by paths of differing weight."></picture></a>
+
+### [CAMoE — Channel-Aware Mixture-of-Experts](https://github.com/kabNath/Camoe)
 
 </div>
 
@@ -243,6 +265,8 @@ Routing between a local fallback and remote specialists, decided by link quality
 
 <a href="https://github.com/kabNath/frix-project"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/frix.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/frix-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/frix-anim.webp"><img src="assets/profile/projects/frix-anim-light.webp" width="100%" alt="Two opposing staircases of order-book depth around a marked spread, an execution schedule of child orders along a horizon ribbon, and three policy lanes feeding a stacked cost-attribution block."></picture></a>
 
+### [FRIX](https://github.com/kabNath/frix-project)
+
 A friction-realistic execution benchmark, and a null result.
 
 ![PPO / SAC](https://img.shields.io/badge/-PPO%20%2F%20SAC-D97706?style=flat-square)
@@ -264,6 +288,8 @@ A friction-realistic execution benchmark, and a null result.
 <td width="50%" valign="top">
 
 <a href="https://github.com/kabNath/Market-regime-engine"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/market-regime-engine.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/market-regime-engine-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/market-regime-engine-anim.webp"><img src="assets/profile/projects/market-regime-engine-anim-light.webp" width="100%" alt="Six indicator columns feed a classifier that emits four regime tiles at different elevations — bull, neutral, bear and crisis — into a slatted risk gate topped by a kill-switch, with bounded exposure leaving it."></picture></a>
+
+### [Market Regime Engine](https://github.com/kabNath/Market-regime-engine)
 
 The risk layer around a signal, not the signal.
 
@@ -291,6 +317,8 @@ The risk layer around a signal, not the signal.
 
 <a href="https://github.com/kabNath/AI-Capital"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/ai-capital.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/ai-capital-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/ai-capital-anim.webp"><img src="assets/profile/projects/ai-capital-anim-light.webp" width="48.5%" alt="Nine cross-asset tracks feed a scoring block; three selected assets rise out of the field into inverse-volatility weights, pass vol-target and hard-cap chevrons, and resolve into a single stacked allocation column."></picture></a>
 
+### [AI-Capital](https://github.com/kabNath/AI-Capital)
+
 </div>
 
 A systematic cross-asset allocation system, iterated under out-of-sample discipline.
@@ -316,167 +344,51 @@ A systematic cross-asset allocation system, iterated under out-of-sample discipl
 
 ---
 
-## Tech stack
+## 🛠️ Tech stack
 
-Grouped by what I use it for. Every entry is something these eleven repositories
-actually contain — a manifest that declares it, source that imports it, or a file
-written in it — not a list of things the role is expected to know. The evidence for
-each is recorded in [`scripts/build_tech_stack.py`](scripts/build_tech_stack.py).
+<p align="left">
+  <img src="https://skillicons.dev/icons?i=python,pytorch,sklearn,fastapi,docker,kubernetes,postgres,prisma,react,nextjs,nodejs,ts,cpp,bash,githubactions,terraform,grafana,prometheus,git,linux" alt="tech stack" />
+</p>
 
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=python&logoColor=5B8FBC" width="56" alt="Python"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" width="56" alt="PyTorch"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=huggingface&logoColor=FFD21E" width="56" alt="Hugging Face"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=nvidia&logoColor=76B900" width="56" alt="NVIDIA CUDA"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=onnx&logoColor=5193F8" width="56" alt="ONNX"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=langchain&logoColor=7FC8FF" width="56" alt="LangChain"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=neo4j&logoColor=6699D0" width="56" alt="Neo4j"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=qdrant&logoColor=E54B6C" width="56" alt="Qdrant"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=fastapi&logoColor=009688" width="56" alt="FastAPI"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=typescript&logoColor=5591D3" width="56" alt="TypeScript"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=react&logoColor=61DAFB" width="56" alt="React"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=postgresql&logoColor=6385E9" width="56" alt="PostgreSQL"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=docker&logoColor=6172FF" width="56" alt="Docker"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=kubernetes&logoColor=5687ED" width="56" alt="Kubernetes"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=opentelemetry&logoColor=8A8A8A" width="56" alt="OpenTelemetry"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=githubactions&logoColor=2088FF" width="56" alt="GitHub Actions">
+`PyTorch` · `Hugging Face (transformers, PEFT, TRL)` · `LoRA / QLoRA` · `GRPO / RLVR` · `GGUF / llama.cpp` ·
+`ONNX / ONNX Runtime Web` · `Ollama` · `LangGraph` · `LangChain` · `MCP` · `Neo4j` · `Qdrant` · `Hybrid RAG` ·
+`CUDA C++` · `cuBLAS / cuSolver` · `Nsight Compute` · `CuPy` · `Sionna` · `Gymnasium` · `Stable-Baselines3` ·
+`NumPy` · `SciPy` · `pandas` · `Matplotlib` · `FastAPI` · `TypeScript` · `React` · `Next.js` · `PostgreSQL` ·
+`Prisma` · `DuckDB` · `Docker` · `Kubernetes` · `Helm` · `Terraform` · `GitHub Actions` · `MLflow` ·
+`Prometheus` · `Grafana` · `OpenTelemetry` · `pytest` · `Ruff` · `Gradio` · `Streamlit`
 
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
+## 🔬 Interests
 
-**LLM Engineering**
-
-![PyTorch](https://img.shields.io/badge/-PyTorch-0EA5E9?style=flat-square&logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/-Transformers-0EA5E9?style=flat-square&logo=huggingface&logoColor=white) ![PEFT / LoRA](https://img.shields.io/badge/-PEFT%20%2F%20LoRA-0EA5E9?style=flat-square) ![QLoRA · NF4](https://img.shields.io/badge/-QLoRA%20%C2%B7%20NF4-0EA5E9?style=flat-square) ![TRL / GRPO](https://img.shields.io/badge/-TRL%20%2F%20GRPO-0EA5E9?style=flat-square) ![GGUF · llama.cpp](https://img.shields.io/badge/-GGUF%20%C2%B7%20llama.cpp-0EA5E9?style=flat-square) ![ONNX](https://img.shields.io/badge/-ONNX-0EA5E9?style=flat-square&logo=onnx&logoColor=white) ![ONNX Runtime Web](https://img.shields.io/badge/-ONNX%20Runtime%20Web-0EA5E9?style=flat-square) ![Ollama](https://img.shields.io/badge/-Ollama-0EA5E9?style=flat-square&logo=ollama&logoColor=white) ![Gradio](https://img.shields.io/badge/-Gradio-0EA5E9?style=flat-square&logo=gradio&logoColor=white) ![Streamlit](https://img.shields.io/badge/-Streamlit-0EA5E9?style=flat-square&logo=streamlit&logoColor=white)
-
-</td>
-<td width="50%" valign="top">
-
-**Agentic AI**
-
-![LangGraph](https://img.shields.io/badge/-LangGraph-7C3AED?style=flat-square&logo=langchain&logoColor=white) ![LangChain](https://img.shields.io/badge/-LangChain-7C3AED?style=flat-square&logo=langchain&logoColor=white) ![MCP](https://img.shields.io/badge/-MCP-7C3AED?style=flat-square&logo=modelcontextprotocol&logoColor=white) ![Anthropic SDK](https://img.shields.io/badge/-Anthropic%20SDK-7C3AED?style=flat-square&logo=anthropic&logoColor=white) ![OpenAI SDK](https://img.shields.io/badge/-OpenAI%20SDK-7C3AED?style=flat-square) ![Neo4j](https://img.shields.io/badge/-Neo4j-7C3AED?style=flat-square&logo=neo4j&logoColor=white) ![Qdrant](https://img.shields.io/badge/-Qdrant-7C3AED?style=flat-square&logo=qdrant&logoColor=white) ![Chroma](https://img.shields.io/badge/-Chroma-7C3AED?style=flat-square)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**Deep Learning**
-
-![PyTorch](https://img.shields.io/badge/-PyTorch-4F46E5?style=flat-square&logo=pytorch&logoColor=white) ![Gymnasium](https://img.shields.io/badge/-Gymnasium-4F46E5?style=flat-square) ![Stable-Baselines3](https://img.shields.io/badge/-Stable--Baselines3-4F46E5?style=flat-square) ![NumPy](https://img.shields.io/badge/-NumPy-4F46E5?style=flat-square&logo=numpy&logoColor=white) ![SciPy](https://img.shields.io/badge/-SciPy-4F46E5?style=flat-square&logo=scipy&logoColor=white)
-
-</td>
-<td width="50%" valign="top">
-
-**GPU Computing**
-
-![CUDA C++](https://img.shields.io/badge/-CUDA%20C%2B%2B-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![cuBLAS](https://img.shields.io/badge/-cuBLAS-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![cuSolver](https://img.shields.io/badge/-cuSolver-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![Nsight Compute](https://img.shields.io/badge/-Nsight%20Compute-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![CuPy](https://img.shields.io/badge/-CuPy-22C55E?style=flat-square) ![C++](https://img.shields.io/badge/-C%2B%2B-22C55E?style=flat-square&logo=cplusplus&logoColor=white)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**MLOps**
-
-![Docker](https://img.shields.io/badge/-Docker-0D9488?style=flat-square&logo=docker&logoColor=white) ![Compose](https://img.shields.io/badge/-Compose-0D9488?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/-Kubernetes-0D9488?style=flat-square&logo=kubernetes&logoColor=white) ![Helm](https://img.shields.io/badge/-Helm-0D9488?style=flat-square&logo=helm&logoColor=white) ![Terraform](https://img.shields.io/badge/-Terraform-0D9488?style=flat-square&logo=terraform&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/-GitHub%20Actions-0D9488?style=flat-square&logo=githubactions&logoColor=white) ![MLflow](https://img.shields.io/badge/-MLflow-0D9488?style=flat-square&logo=mlflow&logoColor=white) ![pytest](https://img.shields.io/badge/-pytest-0D9488?style=flat-square&logo=pytest&logoColor=white) ![Ruff](https://img.shields.io/badge/-Ruff-0D9488?style=flat-square&logo=ruff&logoColor=white) ![mypy](https://img.shields.io/badge/-mypy-0D9488?style=flat-square) ![pre-commit](https://img.shields.io/badge/-pre--commit-0D9488?style=flat-square&logo=precommit&logoColor=white)
-
-</td>
-<td width="50%" valign="top">
-
-**Observability**
-
-![OpenTelemetry](https://img.shields.io/badge/-OpenTelemetry-D97706?style=flat-square&logo=opentelemetry&logoColor=white) ![Prometheus](https://img.shields.io/badge/-Prometheus-D97706?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/-Grafana-D97706?style=flat-square&logo=grafana&logoColor=white)
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**Software Engineering**
-
-![Python](https://img.shields.io/badge/-Python-2563EB?style=flat-square&logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/-TypeScript-2563EB?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/-React-2563EB?style=flat-square&logo=react&logoColor=white) ![Next.js](https://img.shields.io/badge/-Next.js-2563EB?style=flat-square&logo=nextdotjs&logoColor=white) ![Node.js](https://img.shields.io/badge/-Node.js-2563EB?style=flat-square&logo=nodedotjs&logoColor=white) ![FastAPI](https://img.shields.io/badge/-FastAPI-2563EB?style=flat-square&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-2563EB?style=flat-square&logo=postgresql&logoColor=white) ![Prisma](https://img.shields.io/badge/-Prisma-2563EB?style=flat-square&logo=prisma&logoColor=white) ![DuckDB](https://img.shields.io/badge/-DuckDB-2563EB?style=flat-square&logo=duckdb&logoColor=white) ![Pydantic](https://img.shields.io/badge/-Pydantic-2563EB?style=flat-square&logo=pydantic&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/-Tailwind%20CSS-2563EB?style=flat-square&logo=tailwindcss&logoColor=white) ![Vitest](https://img.shields.io/badge/-Vitest-2563EB?style=flat-square&logo=vitest&logoColor=white) ![Bash](https://img.shields.io/badge/-Bash-2563EB?style=flat-square&logo=gnubash&logoColor=white) ![PowerShell](https://img.shields.io/badge/-PowerShell-2563EB?style=flat-square)
-
-</td>
-<td width="50%" valign="top">
-
-**Scientific Computing**
-
-![Sionna](https://img.shields.io/badge/-Sionna-0891B2?style=flat-square) ![NumPy](https://img.shields.io/badge/-NumPy-0891B2?style=flat-square&logo=numpy&logoColor=white) ![SciPy](https://img.shields.io/badge/-SciPy-0891B2?style=flat-square&logo=scipy&logoColor=white) ![pandas](https://img.shields.io/badge/-pandas-0891B2?style=flat-square&logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/-Matplotlib-0891B2?style=flat-square)
-
-</td>
-</tr>
-</table>
+`LLM engineering & small-model fine-tuning` · `Agentic systems & tool use` · `AI assurance: tamper-evident traces, calibrated evaluation` ·
+`GPU computing & kernel optimisation` · `Federated & distributed learning` · `AI-native wireless (PHY, link adaptation, CSI)` ·
+`Non-terrestrial networks: UAV, RIS, SAGIN` · `Quantitative ML under non-stationarity`
 
 ---
 
-## Research & engineering interests
+## 📈 GitHub activity
 
-<table width="100%">
-<tr>
-<td width="50%" valign="top">
+<div align="center">
 
-**LLM engineering.** Getting small open models to do specific work reliably:
-supervised fine-tuning and preference methods, quantisation down to 4 bits, and
-inference that runs where the data already is rather than behind an API.
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=kabNath&show_icons=true&theme=react&hide_border=true" alt="GitHub stats for kabNath" />
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=kabNath&layout=compact&theme=react&hide_border=true&langs_count=8" alt="Most used languages" />
 
-**Agentic systems.** Bounded state machines over free-running loops. Tool budgets,
-retrieval that can be traced back to a clause, and a verifier between the model and
-the answer.
+<img src="https://streak-stats.demolab.com?user=kabNath&theme=react&hide_border=true" alt="Contribution streak" />
 
-**AI assurance.** The part that decides whether any of the above can be trusted:
-tamper-evident traces, calibrated metrics with intervals, pre-registered protocols,
-and attestations a third party can check without taking my word for it.
-
-**GPU computing.** Writing the kernel rather than calling one — shared-memory
-tiling, numerical stability in mixed precision, and profiling that says where the
-time actually went.
-
-</td>
-<td width="50%" valign="top">
-
-**Distributed learning.** Federated training under non-IID data: what aggregation
-costs in accuracy, what it buys in privacy, and how to measure both honestly rather
-than reporting the run that worked.
-
-**AI-native wireless.** Learned components inside the physical and MAC layers —
-channel estimation, link adaptation, CSI compression — held to the same standard as
-the signal-processing baselines they are meant to replace.
-
-**Non-terrestrial networks.** UAV and satellite links as a resource-allocation
-problem: trajectories, reconfigurable surfaces, and multi-agent policies for
-coverage that has to work when the ground infrastructure does not.
-
-**Quantitative ML.** Decision systems under non-stationarity, where the hard part is
-not the model but knowing when it has stopped working — regime detection, execution
-cost, and out-of-sample discipline.
-
-</td>
-</tr>
-</table>
-
----
-
-## GitHub activity
-
-Three cards in one image, generated by [`scripts/github_cards.py`](scripts/github_cards.py)
-from the git history of the eleven project repositories and refreshed weekly by
-[a workflow](.github/workflows/refresh-cards.yml). No third-party card service and no
-GitHub API, so nothing here breaks when someone else's endpoint changes. The layout lives
-inside the SVG — a two-up arrangement for a desktop column, the same three cards stacked
-for a phone — because `<picture>` can choose which file loads but cannot restructure a
-grid.
-
-**What is counted.** Commits are the 195 authored by `kabNath`
-across those eleven repositories between 2026-05-14 and today, under the three
-email identities listed in the script; 88 commits by
-assistants and tooling are excluded and itemised in
-[`data/github_cards.json`](data/github_cards.json). Language bytes are tracked source at
-HEAD, excluding lock files, vendored trees, notebooks, data, prose — and this profile
-repository in full, whose Python generates illustrations and whose WebP files are output,
-not evidence. Private and university work is not here, so these figures are a floor, not a
-total.
-
-<!-- github-cards:begin -->
-<picture>
-<source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/profile/cards/activity-cards-mobile.svg">
-<source media="(max-width: 500px)" srcset="assets/profile/cards/activity-cards-mobile-light.svg">
-<source media="(prefers-color-scheme: dark)" srcset="assets/profile/cards/activity-cards.svg">
-<img src="assets/profile/cards/activity-cards-light.svg" width="100%" alt="Three cards generated from the git history of 11 public repositories. Engineering footprint: 11 repositories, 195 commits authored by kabNath, 10 with CI, 7 release tags, 11 licensed, 12 languages. Most used languages by bytes of source: Python 67.7%, TypeScript 13.4%, HTML 7.1%, JavaScript 6.0%. Commits per month, most recent six: 26-05 25, 26-06 27, 26-07 22, 26-10 82, 26-12 39. Current streak 1 days, longest 2. Counted from 2026-05-14; assistant and tooling commits excluded; this profile repository excluded from language bytes.">
-</picture>
-
-**Without the image:** 11 public project repositories · 195 commits authored · 10 of 11 with CI · 7 release tags · 11 of 11 licensed · 12 languages, led by Python 67.7%, TypeScript 13.4%, HTML 7.1%, JavaScript 6.0% · current streak 1 days, longest 2. Counted from 2026-05-14; 88 commits by assistants and tooling excluded.
-<!-- github-cards:end -->
+</div>
 
 ---
 
 ## Research
 
-PhD candidate at **National Taipei University of Technology**. Peer-reviewed public­a­tions on multi-agent and federated deep rein­force­ment learning systems. Member of the NVIDIA 6G Developer Program.
+PhD candidate at **National Taipei University of Technology**. Ten peer-reviewed public­a­tions, eight in IEEE venues, on multi-agent and federated deep rein­force­ment learning for UAV-assisted, RIS-assisted and space–air–ground integrated networks. Member of the NVIDIA 6G Developer Program.
+
+| Year | Venue | Work |
+|---|---|---|
+| 2026 | IEEE Open Journal of Vehicular Technology | Joint trajectory and RIS phase-shift design for RIS-assisted SAGIN: an FL-MADRL approach · [DOI](https://doi.org/10.1109/OJVT.2026.3668772) |
+| 2025 | IEEE Internet of Things Journal | Joint UAV 3D trajectory and resource allocation for integrated LEO satellite and multi-UAV marine IoT networks · [DOI](https://doi.org/10.1109/JIOT.2025.3598332) |
+| 2024 | IEEE Open Journal of Vehicular Technology | Multi-agent deep RL for joint 3D traject­ories and phase shifts in RIS-assisted UAV commu­nic­a­tions · [DOI](https://doi.org/10.1109/OJVT.2024.3486197) |
+| 2025 | IEEE VTC2025-Fall | Optimizing drone base station deployment and RIS phase-shifts in SAGIN through deep RL · [DOI](https://doi.org/10.1109/vtc2025-fall65116.2025.11310283) |
+| 2026 | IEEE CCNC | UAV-enabled ISAC for fish-school detection using a vision transformer and deep RL · [DOI](https://doi.org/10.1109/ccnc65079.2026.11366523) |
 
 [Full list on ORCID](https://orcid.org/0009-0006-8255-8711)
 
