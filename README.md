@@ -2,7 +2,7 @@
 
 # Wendenda Nathanael Kaboré
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/hero.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-anim.webp"><img src="assets/profile/hero-anim-light.webp" width="100%" alt="Wendenda Nathanael Kaboré — AI Engineer and Researcher. An isometric diagram running left to right: datasets feeding a model, an agent routing to tools with a Merkle-tree attestation beneath it, and a GPU die feeding a stack of deployed services, over a faint lattice of wireless masts."></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/hero.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-anim.webp"><img src="assets/profile/hero-anim-light.webp" width="680" alt="Continuously rotating 3D neural network globe with blue wave backdrop and animated data pulses, connected to LLM & Agentic Systems, GPU Computing, and ML Systems, on a borderless white background."></picture>
 
 **AI Engineer &amp; Researcher**
 
