@@ -4,12 +4,12 @@
 
 </div>
 
-
 **AI Engineer & Researcher** - LLM & agentic systems · GPU computing · ML systems · AI-native wireless
 
 I train, evaluate, optimise and ship AI systems end to end, and I publish the evidence that says how well they work.
 
 ---
+
 ## What I build
 
 **Models.** LoRA/QLoRA supervised fine-tuning, GRPO/RLVR and distil­la­tion experiments on Qwen2.5, NF4 · BF16 · GGUF quant­isa­tion, ONNX export, and WebAssembly inference that runs a 1.5B model client-side with no serving endpoint.
