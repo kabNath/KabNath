@@ -579,7 +579,7 @@ def sc_hero(t, dark):
     the quantitative lane in front."""
     A = CYAN
     s = Scene()
-    s.grid((-16, -8, 0), (32, 16), 32, 16, A, alpha=0.13 if dark else 0.22)
+    s.grid((-16, -8, 0), (32, 16), 32, 16, A, alpha=0.13 if dark else 0.22, in_fit=False)
     # wireless context, behind and above
     for k, (ax, ay, hgt) in enumerate(((-7.0, 5.2, 1.5), (0.5, 6.0, 1.2), (7.5, 5.0, 1.4))):
         s.polyline([[ax, ay, 0], [ax, ay, hgt]], wire(TURQ, dark, 0.8), width=1.8, alpha=0.5)
@@ -671,13 +671,15 @@ SCENES = (
 
 # Scene rectangles: the artwork is framed inside these, clear of the eyebrow and title.
 COVER_RECT = (34, 74, 926, 448)
-HERO_RECT = (640, 40, 1566, 386)
+# The banner is now artwork alone: the name, title and taglines are markdown in
+# the README, so they are selectable, searchable and in the document outline.
+HERO_RECT = (64, 26, 1536, 394)
 
 
-def frame(fn, t, dark):
+def frame(fn, t, dark, paper=False):
     s, cam, accent, eyebrow, title = fn(t, dark)
     cam.fit(s, *(HERO_RECT if cam.width > 1000 else COVER_RECT))
-    img = render(s, cam, dark=dark, bg_accent=accent)
+    img = render(s, cam, dark=dark, bg_accent=accent, paper=paper)
     ink = hx("#F8FAFC") if dark else hx("#0B1222")
     sub = mul(accent, 1.0 if dark else 0.62)
     items = []
@@ -694,21 +696,10 @@ def frame(fn, t, dark):
 
 
 def hero_frame(t, dark):
-    img = frame(sc_hero, t, dark)
-    ink = hx("#F8FAFC") if dark else hx("#0B1222")
-    t2 = hx("#CBD5E1") if dark else hx("#30405C")
-    t3 = hx("#94A3B8") if dark else hx("#55657F")
-    img = draw_text(img, [
-        (78, 150, "Wendenda Nathanael Kaboré", 52, ink, 700, FONT_D),
-        (78, 194, "AI Engineer & Researcher", 26,
-         mul(CYAN, 1.0 if dark else 0.62), 600, FONT_D),
-        (78, 258, "LLM & Agentic Systems  ·  GPU Computing  ·  AI-Native Wireless", 18.5,
-         t2, 500, FONT_T),
-        (78, 288, "From research and model training to evaluation, deployment "
-                  "and observability.", 16, t3, 400, FONT_T),
-    ])
-    col = tuple(int(255 * c) for c in mul(CYAN, 1.0 if dark else 0.62)[::-1])
-    return cv2.line(img, (80, 222), (132, 222), col, 4)
+    """Artwork only. Everything that used to be typed into the banner is markdown
+    now, which means a screen reader can read it, a search can find it, and the
+    name is a real heading rather than pixels."""
+    return frame(sc_hero, t, dark, paper=True)
 
 
 def encode(frames, path, quality, fps):
