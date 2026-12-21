@@ -24,8 +24,10 @@ import sys
 import urllib.error
 import urllib.request
 
-PLACEHOLDERS = ("TODO", "TBD", "FIXME", "PLACEHOLDER", "lorem ipsum",
-                "coming soon", "XXX", "<!-- fill", "example.com")
+# Case-sensitive markers: these are conventionally shouted, and lower-case "placeholder"
+# is legitimate prose ("nothing is a placeholder").
+PLACEHOLDERS_CS = ("TODO", "TBD", "FIXME", "PLACEHOLDER", "XXX", "<!-- fill")
+PLACEHOLDERS_CI = ("lorem ipsum", "coming soon", "example.com")
 
 MEDIA_BUDGET_KB = 2048
 HERO_MAX_KB = 400
@@ -113,6 +115,10 @@ def main() -> int:
     # ------------------------------------------------------ alt text on images
     for m in re.finditer(r"!\[([^\]]*)\]\(([^)\s]+)\)", text):
         alt, src = m.group(1), m.group(2)
+        if "shields.io" in src:          # a badge's alt is its label, deliberately short
+            if not alt.strip():
+                errors.append(f"badge without alt text: {src}")
+            continue
         if len(alt.strip()) < 25:
             warnings.append(f"alt text too short or generic for {src}: {alt!r}")
     for m in re.finditer(r"<img\b[^>]*>", text):
@@ -120,9 +126,12 @@ def main() -> int:
             errors.append("an <img> tag has no alt attribute")
 
     # --------------------------------------------------------- placeholders
+    for ph in PLACEHOLDERS_CS:
+        if ph in text:
+            errors.append(f"placeholder text present: {ph!r}")
     low = text.lower()
-    for ph in PLACEHOLDERS:
-        if ph.lower() in low:
+    for ph in PLACEHOLDERS_CI:
+        if ph in low:
             errors.append(f"placeholder text present: {ph!r}")
 
     # ----------------------------------------------------- disallowed on GitHub

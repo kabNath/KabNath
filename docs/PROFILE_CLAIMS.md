@@ -74,38 +74,52 @@ public repositories.** Status `exclude`; both are gone from the new README.
 
 ---
 
-## 3. Live artefacts
+## 3. Live artefacts — functionally tested
 
-Checked against the Hugging Face API on 21 December 2026. All five Spaces reported
-`Running`, all are `static` SDK (browser-side inference, no hosted GPU endpoint).
+A Space reporting `Running` says a container started, not that the application works. Each
+Space was therefore inventoried from its own file tree, and two were driven end to end in a
+real browser on 21 December 2026. All five are `static` SDK: inference happens in the
+reader's browser, there is no hosted GPU endpoint, and nothing is billed by a visit.
 
-| Artefact | URL | Status |
+| Space | Verified how | What actually works |
 |---|---|---|
-| Boussole SQL Explorer (Space) | `huggingface.co/spaces/Nathan226/Boussole-Demo` | `verified` |
-| FRIX — Execution Cost Decomposed (Space) | `huggingface.co/spaces/Nathan226/frix-static` | `verified` |
-| OFDM Channel Estimation (Space) | `huggingface.co/spaces/Nathan226/airan-ofdm-static` | `verified` |
-| Federated CSI Feedback (Space) | `huggingface.co/spaces/Nathan226/federated-csi-static` | `verified` |
-| CAMoE — Channel-Aware Routing (Space) | `huggingface.co/spaces/Nathan226/camoe-static` | `verified` |
-| `Nathan226/Boussole-SQL-1.5B` | Hugging Face model | `verified` |
-| `Nathan226/Boussole-Agentic-1.5B` | Hugging Face model | `verified` |
-| `Nathan226/Boussole-SQL-1.5B-GGUF` | Hugging Face model (2B params reported) | `verified` |
-| `Nathan226/federated-csi-feedback` | Hugging Face model | `verified` |
-| `Nathan226/camoe-channel-aware-moe` | Hugging Face model | `verified` |
-| `Nathan226/Boussole-Dataset` | Hugging Face dataset, viewer reports 4.45k rows | `verified` |
-| PyPI `airan-phy-lab` 0.1.0 | author `Wendenda Nathanaël Kaboré` | `verified` |
-| PyPI `federated-csi-feedback` 0.1.0 | author `Kaboré Wendenda Nathanaël` | `verified` |
-| PyPI `camoe` 0.1.0 | author `Wendenda Nathanael Kaboré` | `verified` |
-| PyPI `frix` 0.1.0 | author `Wendenda Nathanaël Kaboré` | `verified` |
-| PyPI `vidimus` | **author "The Axiom Foundation", repository `TheAxiomFoundation/vidimus`** | `exclude` |
+| [`Boussole-Demo`](https://huggingface.co/spaces/Nathan226/Boussole-Demo) | file inventory | wllama (llama.cpp WASM) + sql.js + a 528 KB SQLite database; four preset questions including a destructive one used as a refusal test; the ~0.99 GB model download sits behind an explicit **Load model** button, so nothing large is fetched on page open |
+| [`airan-ofdm-static`](https://huggingface.co/spaces/Nathan226/airan-ofdm-static) | **executed** | Ran the chain live. Five sliders; the page recomputes QPSK → IFFT → cyclic prefix → multipath → AWGN → FFT → LS → MMSE, solving a 64×64 complex system per change. Observed: MMSE gain 3.29 dB, EVM 47.6% → 14.3% (LS) → 13.3% (MMSE). **Its self-check against the Python library matched to ~1e-7, with MSE figures equal to six significant figures.** |
+| [`federated-csi-static`](https://huggingface.co/spaces/Nathan226/federated-csi-static) | file inventory | Eight ONNX models — encoder and decoder for centralised, federated-IID, federated-non-IID and local-only — plus ONNX Runtime WASM. Four tabs: run a simulation, compare training methods, stored results, verify against PyTorch. |
+| [`camoe-static`](https://huggingface.co/spaces/Nathan226/camoe-static) | file inventory | Three ONNX models (channel-aware, blind, decoy) with ONNX Runtime WASM. Five tabs: route one query, routing maps, batch experiment, channel sweep, stored results. |
+| [`frix-static`](https://huggingface.co/spaces/Nathan226/frix-static) | **executed** | Ran the four strategies. 400 book steps simulated in-page; implementation shortfall split into price, fees and adverse selection. Observed: TWAP cheapest at 1.464 bps, SubmitAndLeave dearest at 9.373 bps **while holding the lowest fee** — the decomposition inverts the ranking a fee-only reading would give. |
 
-> **PyPI name collision — action needed outside this repository.** `kabNath/vidimus`
-> instructs `pip install vidimus`, but that name on PyPI belongs to an unrelated project
-> (versions 0.0.1–0.1.2, different author, different repository). The profile therefore
-> **does not** advertise a `pip install` for Vidimus. The `vidimus` repository's own README
-> should be corrected separately; this audit does not modify it.
->
-> `boussole` on PyPI is likewise an unrelated pre-existing package (a Sass CLI). The
-> Boussole repository correctly documents a local install only, so nothing is affected.
+Every Space ships a `SHA256SUMS` manifest alongside its assets.
+
+| Artefact | Status |
+|---|---|
+| `Nathan226/Boussole-SQL-1.5B`, `Boussole-Agentic-1.5B`, `Boussole-SQL-1.5B-GGUF` | `verified` (GGUF reported at 2B parameters) |
+| `Nathan226/federated-csi-feedback`, `Nathan226/camoe-channel-aware-moe` | `verified`, both tagged feature-extraction |
+| `Nathan226/Boussole-Dataset` | `verified`, viewer reports 4.45k rows |
+| PyPI `airan-phy-lab`, `federated-csi-feedback`, `camoe`, `frix` — all 0.1.0 | `verified`, author matches |
+| PyPI `vidimus` | `exclude` — held by an unrelated project. Fix prepared, see [`VIDIMUS_PACKAGING_AUDIT.md`](VIDIMUS_PACKAGING_AUDIT.md). The profile advertises no `pip install` for Vidimus. |
+
+### Repository health, from the GitHub API
+
+| Repository | Licence | Latest CI run on the default branch | Release |
+|---|---|---|---|
+| `boussole-assistant-ventes` | MIT | CI — success, 2026-12-21 | — |
+| `vidimus` | Apache-2.0 | CI — success, 2026-10-19 | — |
+| `spec-conformance-agentic` | Apache-2.0 | ci — success, 2026-12-15 | — |
+| `gpu-accelerated-ai-ran-phy-lab` | MIT | tests — success, 2026-12-21 | `v0.1.0` |
+| `cuda-phy-channel-estimation` | MIT | tests — success, 2026-12-06 | — |
+| `sionna-link-adaptation-drl` | MIT | tests — success, 2026-12-04 | — |
+| `federated-csi-feedback` | MIT | tests — success, 2026-12-21 | `v0.1.0` |
+| `Camoe` | MIT | tests — success, 2026-12-21 | `v0.1.0` |
+| `frix-project` | MIT | CI — success, 2026-12-21 | `v0.1.0` |
+| `Market-regime-engine` | MIT | tests — success, 2026-12-06 | — |
+| `AI-Capital` | **`NOASSERTION`** | no workflows | — |
+
+Ten of eleven repositories have CI and every latest run on the default branch is green. The
+profile does not render a CI badge of its own for any of them: a green badge is a claim
+that goes stale silently, and the repositories carry their own.
+
+`AI-Capital` has no licence GitHub can identify and no CI. Neither is stated on the profile.
 
 No GitHub Pages site exists: `git ls-remote --heads` shows no `gh-pages` branch on any
 repository, and no repository sets a Pages homepage. The README claims no self-hosted site.

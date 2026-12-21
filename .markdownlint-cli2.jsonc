@@ -5,7 +5,7 @@
   // broken fragments, bad list and table structure.
   "config": {
     "MD013": false,
-    "MD033": { "allowed_elements": ["picture", "source", "img", "a", "sub", "div", "br"] },
+    "MD033": { "allowed_elements": ["picture", "source", "img", "a", "sub", "div", "br", "table", "tr", "td", "th", "tbody", "thead"] },
     "MD041": false,
     "MD060": false
   },

@@ -83,6 +83,47 @@ def mix(a: str, b: str, t: float) -> str:
     return "#{:02x}{:02x}{:02x}".format(*out)
 
 
+
+# --------------------------------------------------------------- theme-aware colour
+# One scene function draws both themes. Rather than branch inside every scene, the
+# three helpers below resolve a role (body, dense core, stroke) against the active
+# theme, so a cover is authored once and rendered twice.
+
+THEME = {"dark": True}
+PAPER = "#FFFFFF"
+PAPER_2 = "#EEF3FB"
+
+
+def set_theme(dark: bool) -> None:
+    THEME["dark"] = dark
+
+
+def surf(accent: str, t: float) -> str:
+    """Body of an ordinary solid: a tinted slate on dark, tinted paper on light."""
+    if THEME["dark"]:
+        return mix(SLATE_7, accent, t)
+    return mix(PAPER, accent, min(0.95, 0.30 + t * 0.55))
+
+
+def core(accent: str, t: float) -> str:
+    """Body of an emphasised solid — a die, a router, a classifier."""
+    if THEME["dark"]:
+        return mix(INK, accent, t)
+    return mix(PAPER_2, accent, min(0.97, 0.46 + t * 0.52))
+
+
+def ink(accent: str, f: float = 1.0) -> str:
+    """A stroke, edge or data line. On dark these brighten; on light they darken."""
+    if THEME["dark"]:
+        return shade(accent, f)
+    return shade(accent, max(0.34, min(0.92, 1.72 - f)))
+
+
+def paper(dark: bool | None = None) -> str:
+    d = THEME["dark"] if dark is None else dark
+    return SLATE_0 if d else "#0F172A"
+
+
 # ------------------------------------------------------------------------- SVG canvas
 
 
@@ -128,7 +169,7 @@ class Canvas:
         return ux * self.scale + self.ox, uy * self.scale_y + self.oy
 
     def fit(self, x0: float, y0: float, x1: float, y1: float, pad: float = 0.0,
-            min_ratio: float = 0.52):
+            min_ratio: float = 0.44):
         """Scale and offset so the recorded extent fills the given canvas rectangle.
 
         Run after a probe pass has drawn the scene once on a unit-scale canvas. The
@@ -414,7 +455,7 @@ def panel(c: Canvas, dark=True, accent=CYAN, *, vignette=True):
         )
     else:
         g = c.linear_gradient(
-            [(0, "#F4F7FD", None), (0.55, BG_LIGHT, None), (1, "#DDE5F2", None)],
+            [(0, "#F3F7FE", None), (0.5, "#E7EDF8", None), (1, "#D5DEEE", None)],
             x1=0, y1=0, x2=1, y2=1,
         )
     c.add(f'<rect width="{w}" height="{h}" fill="url(#{g})"/>')

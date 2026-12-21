@@ -54,38 +54,56 @@ turned back on for a larger surface — a poster, a slide, a conference booth. O
 eyebrow and the project name remain in the artwork, both well above the legibility floor,
 and every image carries descriptive alt text.
 
-## Why the layout is one column
+## Why the layout is two columns, and how that was actually tested
 
-The brief asked for a two-column card grid, and the first build had one. It was rendered at
-1280, 768 and 390 px and the 390 px result was the problem: GitHub's Markdown tables do not
-reflow, so two columns either squeeze to about 115 px of text each — breaking project names
-mid-word — or scroll horizontally. Neither is acceptable on a phone, which is where a
-recruiter often opens a profile first.
+The first build of this profile was two columns. It was then rewritten to a single column
+on the strength of a measurement that turned out to be wrong, and has now been rewritten
+back. The mistake is worth recording so nobody repeats it.
 
-The layout is therefore a single column, with hierarchy carried by image width instead of
-by grid position:
+GitHub's own stylesheet renders a Markdown table as:
 
-* **Flagships** — Boussole, Vidimus, Spec Conformance Agent, GPU AI-RAN PHY Lab — get a
-  full-width cover, a lead sentence and three bullets.
-* **Everything else** gets a `width="420"` cover and a single dense paragraph.
+```css
+.markdown-body table { display: block; width: max-content; max-width: 100%; overflow: auto; }
+.markdown-body img   { max-width: 100%; }
+```
 
-On a phone `max-width: 100%` scales both to the screen, so nothing overflows; on a laptop
-the half-width covers read clearly as the second tier. Flagships also lead their own domain
-section rather than sitting in a separate "featured" grid, so no project appears twice.
+`width: max-content` with `max-width: 100%` resolves to `min(max-content, 100%)`. Because a
+card's paragraphs have a very wide max-content, the table takes the full container width and
+the two columns share it. It only gains a horizontal scrollbar if its **min-content** —
+the widest thing in it that cannot wrap — exceeds the viewport.
 
-If you would rather have the two-column grid back, the trade is explicit: it costs the
-mobile rendering.
+That is the number to control, and there are two ways to blow it:
 
-## Light and dark
+* **Fixed pixel widths on the cover images.** An `<img width="420">` contributes 420 px of
+  min-content per cell, so two cells force 860 px and a phone scrolls sideways. Every cover
+  here uses `width="100%"` instead, whose min-content contribution is zero; the three
+  section-leading cards use `width="72%"` so a full-width illustration does not bury the
+  text beneath it.
+* **Long unbreakable tokens.** Hyphens are line-break opportunities, underscores and slashes
+  are not. `insufficient_evidence` in a narrow cell set a ~170 px floor on its own; it is
+  now written as prose, and `Prisma / PostgreSQL` carries spaces around the slash.
 
-The hero ships in two variants and GitHub picks between them with `<picture>` and
-`prefers-color-scheme`. The fallback `<img>` is the dark one, so a client that ignores the
-media queries still gets a complete image.
+**The measurement error.** Headless Chrome enforces a minimum window width of about 500 px,
+so `--window-size=390,…` silently lays the page out at 485 px and then crops the screenshot
+to 390. That looks exactly like horizontal overflow and is not. The earlier single-column
+decision rested on it.
 
-The eleven covers ship in one variant each. They are self-contained panels with their own
-deep field and a hairline frame, so they sit correctly on either GitHub theme without
-doubling the media budget. Eleven light covers are a one-line change
-(`build(fn, ..., dark=False)` in the cover loop) if you decide you want them.
+Mobile is now measured through real device emulation — Playwright driving the same Chrome
+with `viewport 390×844`, `isMobile`, `deviceScaleFactor 2`. The result at 390 px:
+
+| | document | tables |
+|---|---|---|
+| 390 px viewport | `scrollWidth 390` = viewport | `370/370` on all four, no scroll |
+| 414 px viewport | `scrollWidth 414` = viewport | `394/394` on all four, no scroll |
+
+So the grid squeezes to two ~175 px columns on a phone and the page scrolls vertically only.
+It is cramped — long words wrap hard — but every card, image, badge and link stays reachable,
+which is the stated trade: an excellent desktop presentation for a workable phone one.
+
+Hierarchy comes from the grid itself. Paired cards share a row; the project that leads a
+section gets a `colspan="2"` row of its own. Where a section has an odd number of projects,
+the last one takes the full width, which is why Spec Conformance Agent, CAMoE and AI-Capital
+each close their section.
 
 ## Pipeline
 
@@ -125,21 +143,30 @@ from the extent, or the floor would decide the framing.
 
 | Asset | Pixels | Size |
 |---|---|---|
-| `hero-dark.webp` | 2000 × 525 | ~53 KB |
-| `hero-light.webp` | 2000 × 525 | ~57 KB |
-| 11 covers | 1440 × 600 each | 24–39 KB each |
+| hero, each theme | 2000 × 525 | ~53 KB |
+| 11 covers, each theme | 1440 × 840 | 24–52 KB each |
 
-About **402 KB on first paint** (one hero theme plus eleven covers), against the 2 MB
-budget. Sources in `assets/profile/src/` add ~276 KB to the clone and are never fetched by
-a reader. `scripts/check_profile.py` enforces the budget.
+About **470 KB on first paint** — one theme only, since the browser fetches a single
+`<source>` — against the 2 MB budget. The second theme and the SVG sources in
+`assets/profile/src/` sit in the repository without ever reaching a reader.
+`scripts/check_profile.py` enforces the budget.
+
+Covers moved from 960 × 400 to **960 × 560**. At half width in a two-column grid the older
+ratio left the diagram about 100 px tall at display size; the taller artboard gives it room
+without making the card dominate its own text.
 
 ## What is deliberately absent
 
-No contribution-snake, no streak counters, no `github-readme-stats` panels, no badge wall,
-no flag emoji standing in for languages, no visitor counter, no typing animation. Each is
+No contribution-snake, no streak counters, no `github-readme-stats` panels, no flag emoji
+standing in for languages, no visitor counter, no typing animation. Each is
 either a third-party availability dependency, an unverifiable metric, or decoration a
 hiring manager has seen a thousand times. The profile also sets no green status badge by
-hand; CI badges, where shown, are the repositories' own.
+hand. The per-card badges are four to seven `shields.io` labels naming techniques that
+project actually demonstrates, plus live `pypi/v` badges that update themselves rather than
+freezing a version number into the page. They are the one third-party dependency on this
+page: if `shields.io` is unreachable the badges fail to paint, which is why every technique
+they name is also written in the card's prose. `check_profile.py` still rejects any
+hand-written *status* badge claiming a result.
 
 ## Constraints of the surface
 
