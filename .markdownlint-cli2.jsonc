@@ -6,6 +6,12 @@
   "config": {
     "MD013": false,
     "MD033": { "allowed_elements": ["picture", "source", "img", "a", "sub", "div", "br", "table", "tr", "td", "th", "tbody", "thead"] },
+    // MD036 catches bold standing in for a heading. The eight domain labels in the
+    // Tech stack grid are cell labels inside a layout table, not sections: making them
+    // real headings would put eight more entries in the document outline, next to the
+    // eleven project names, and render them at the size of a project title. Every
+    // actual section here is a heading.
+    "MD036": false,
     "MD041": false,
     "MD060": false
   },

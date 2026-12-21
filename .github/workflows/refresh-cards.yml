@@ -1,0 +1,104 @@
+name: Refresh activity cards
+
+# Regenerates the GitHub activity cards, their data file and the numbers quoted
+# in README.md from the git history of the eleven project repositories, and
+# commits only when a measured figure actually moved.
+#
+# No third-party card service and no GitHub API: the script clones the public
+# repositories and reads their history, so this keeps working whether or not
+# someone else's endpoint does. GITHUB_TOKEN is used for nothing but the push.
+#
+# The generator is deterministic — the SVGs and the README block are a pure
+# function of the measured data, with no generation timestamp rendered into
+# them — so "has anything changed?" is answered by a plain `git diff`. The only
+# field that moves on every run is generated_utc in the JSON, which is why that
+# file alone is compared with jq rather than by diff.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"        # Mondays, 04:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/github_cards.py"
+      - ".github/workflows/refresh-cards.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Cloning eleven repositories is the slow part and they change little week
+      # to week. A stale cache is harmless: the script fetches before measuring.
+      - name: Restore repository cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/repos
+          key: card-repos-${{ github.run_id }}
+          restore-keys: card-repos-
+
+      # Writes the four cards, data/github_cards.json and the block between the
+      # github-cards markers in README.md — alt text and the plain-text summary
+      # included, so no figure on the page can outlive the data behind it.
+      #
+      # It then validates what it wrote: four cards and no others, each parsing
+      # as XML, of a plausible size and canvas, each carrying a <desc>; the JSON
+      # non-empty and agreeing with what was measured. Any of those fails the
+      # step, so a broken render never reaches the commit.
+      - name: Generate and validate
+        run: |
+          python3 scripts/github_cards.py \
+            --cache .cache/repos \
+            --out assets/profile/cards \
+            --data data/github_cards.json \
+            --readme README.md
+
+      - name: Check the profile page
+        run: python3 scripts/check_profile.py --root .
+
+      - name: Lint the markdown
+        run: npx --yes markdownlint-cli2 "README.md" "docs/*.md"
+
+      - name: Commit only when a figure moved
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git diff --quiet -- assets/profile/cards README.md; then
+            if git diff --quiet -- data/github_cards.json; then
+              echo "Nothing changed at all."
+              exit 0
+            fi
+            before="$(git show HEAD:data/github_cards.json | jq -S 'del(.generated_utc)')"
+            after="$(jq -S 'del(.generated_utc)' data/github_cards.json)"
+            if [ "$before" = "$after" ]; then
+              echo "Only the generation timestamp moved; leaving the tree alone."
+              git checkout -- data/github_cards.json
+              exit 0
+            fi
+          fi
+
+          git add assets/profile/cards data/github_cards.json README.md
+          git commit -m "Refresh the activity cards
+
+          Regenerated from the git history of the eleven project repositories.
+          The cards, data/github_cards.json and the figures quoted in README.md
+          are written in one pass, so none of them can go stale alone."
+          git push
+          echo "Pushed $(git rev-parse --short HEAD)."
