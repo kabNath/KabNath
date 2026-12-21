@@ -6,6 +6,11 @@ name: Probe GitHub stats
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/real-github-stats]
+    paths:
+      - scripts/github_stats.py
+      - .github/workflows/probe-stats.yml
 
 permissions:
   contents: read
