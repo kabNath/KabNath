@@ -353,22 +353,7 @@ actually contain — a manifest that declares it, source that imports it, or a f
 written in it — not a list of things the role is expected to know. The evidence for
 each is recorded in [`scripts/build_tech_stack.py`](scripts/build_tech_stack.py).
 
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=python&logoColor=5B8FBC" width="56" alt="Python">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" width="56" alt="PyTorch">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=huggingface&logoColor=FFD21E" width="56" alt="Hugging Face">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=nvidia&logoColor=76B900" width="56" alt="NVIDIA CUDA">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=onnx&logoColor=5193F8" width="56" alt="ONNX">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=langchain&logoColor=7FC8FF" width="56" alt="LangChain">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=neo4j&logoColor=6699D0" width="56" alt="Neo4j">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=qdrant&logoColor=E54B6C" width="56" alt="Qdrant">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=fastapi&logoColor=009688" width="56" alt="FastAPI">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=typescript&logoColor=5591D3" width="56" alt="TypeScript">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=react&logoColor=61DAFB" width="56" alt="React">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=postgresql&logoColor=6385E9" width="56" alt="PostgreSQL">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=docker&logoColor=6172FF" width="56" alt="Docker">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=kubernetes&logoColor=5687ED" width="56" alt="Kubernetes">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=opentelemetry&logoColor=8A8A8A" width="56" alt="OpenTelemetry">
-<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=githubactions&logoColor=2088FF" width="56" alt="GitHub Actions">
+<img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=python&logoColor=5B8FBC" width="56" alt="Python"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=pytorch&logoColor=EE4C2C" width="56" alt="PyTorch"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=huggingface&logoColor=FFD21E" width="56" alt="Hugging Face"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=nvidia&logoColor=76B900" width="56" alt="NVIDIA CUDA"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=onnx&logoColor=5193F8" width="56" alt="ONNX"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=langchain&logoColor=7FC8FF" width="56" alt="LangChain"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=neo4j&logoColor=6699D0" width="56" alt="Neo4j"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=qdrant&logoColor=E54B6C" width="56" alt="Qdrant"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=fastapi&logoColor=009688" width="56" alt="FastAPI"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=typescript&logoColor=5591D3" width="56" alt="TypeScript"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=react&logoColor=61DAFB" width="56" alt="React"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=postgresql&logoColor=6385E9" width="56" alt="PostgreSQL"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=docker&logoColor=6172FF" width="56" alt="Docker"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=kubernetes&logoColor=5687ED" width="56" alt="Kubernetes"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=opentelemetry&logoColor=8A8A8A" width="56" alt="OpenTelemetry"> <img src="https://img.shields.io/badge/%20-334155?style=for-the-badge&logo=githubactions&logoColor=2088FF" width="56" alt="GitHub Actions">
 
 <table width="100%">
 <tr>

@@ -179,7 +179,10 @@ def banner(width: int = 56) -> str:
         url = (f"https://img.shields.io/badge/%20-{TILE_BG}?style=for-the-badge"
                f"&logo={slug}&logoColor={readable(brand)}")
         tiles.append(f'<img src="{url}" width="{width}" alt="{label}">')
-    return "\n".join(tiles)
+    # One source line, not sixteen: GitHub wraps each standalone <img> line in a
+    # paragraph of its own, which stacks the tiles vertically. On one line they
+    # land in a single paragraph and flow, wrapping when the column runs out.
+    return " ".join(tiles)
 
 
 def badge(label: str, slug: str | None, colour: str) -> str:
