@@ -46,8 +46,8 @@ I train, evaluate, optimise and ship AI systems end to end, and I publish the ev
 
 Local-first BI copilot — the full lifecycle in one repository.
 
-![LoRA](https://img.shields.io/badge/-LoRA%20%2F%20QLoRA-0EA5E9?style=flat-square)
-![GGUF](https://img.shields.io/badge/-GGUF%20%2F%20NF4-0EA5E9?style=flat-square)
+![LoRA](https://img.shields.io/badge/-LoRA-0EA5E9?style=flat-square)
+![GGUF](https://img.shields.io/badge/-GGUF-0EA5E9?style=flat-square)
 ![RAG](https://img.shields.io/badge/-Hybrid%20RAG-0EA5E9?style=flat-square)
 ![Kubernetes](https://img.shields.io/badge/-Helm%20%2F%20k8s-0EA5E9?style=flat-square&logo=kubernetes&logoColor=white)
 
@@ -71,8 +71,8 @@ Local-first BI copilot — the full lifecycle in one repository.
 A trust layer for agent and LLM evaluation.
 
 ![Ed25519](https://img.shields.io/badge/-Ed25519-7C3AED?style=flat-square)
-![Merkle](https://img.shields.io/badge/-Merkle%20chain-7C3AED?style=flat-square)
-![OpenTelemetry](https://img.shields.io/badge/-OpenTelemetry-7C3AED?style=flat-square&logo=opentelemetry&logoColor=white)
+![Merkle](https://img.shields.io/badge/-Merkle-7C3AED?style=flat-square)
+![OpenTelemetry](https://img.shields.io/badge/-OTel-7C3AED?style=flat-square&logo=opentelemetry&logoColor=white)
 ![Apache 2.0](https://img.shields.io/badge/-Apache%202.0-7C3AED?style=flat-square)
 
 **Problem.** An evaluation report is a claim about the past. Nothing in the usual observability stack lets a third party check it was not edited after the fact.
@@ -103,8 +103,8 @@ An agentic conformance engine over 3GPP and O-RAN specifications, on a full prod
 ![LangGraph](https://img.shields.io/badge/-LangGraph-0EA5E9?style=flat-square)
 ![Neo4j](https://img.shields.io/badge/-Neo4j-0EA5E9?style=flat-square&logo=neo4j&logoColor=white)
 ![Qdrant](https://img.shields.io/badge/-Qdrant-0EA5E9?style=flat-square)
-![Next.js](https://img.shields.io/badge/-Next.js%2015-0EA5E9?style=flat-square&logo=nextdotjs&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/-Postgres%20%2F%20Prisma-0EA5E9?style=flat-square&logo=postgresql&logoColor=white)
+![Next.js](https://img.shields.io/badge/-Next.js-0EA5E9?style=flat-square&logo=nextdotjs&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/-Prisma-0EA5E9?style=flat-square&logo=postgresql&logoColor=white)
 ![MCP](https://img.shields.io/badge/-MCP%20server-0EA5E9?style=flat-square)
 ![Terraform](https://img.shields.io/badge/-Terraform-0EA5E9?style=flat-square&logo=terraform&logoColor=white)
 
@@ -138,7 +138,7 @@ An agentic conformance engine over 3GPP and O-RAN specifications, on a full prod
 A whole PHY chain, CPU reference to CUDA, that you can run.
 
 ![CUDA](https://img.shields.io/badge/-CUDA%20C%2B%2B-4F46E5?style=flat-square&logo=nvidia&logoColor=white)
-![cuSolver](https://img.shields.io/badge/-cuSolver%20%2F%20cuBLAS-4F46E5?style=flat-square)
+![cuSolver](https://img.shields.io/badge/-cuBLAS-4F46E5?style=flat-square)
 ![Sionna](https://img.shields.io/badge/-Sionna-4F46E5?style=flat-square)
 ![PyPI](https://img.shields.io/pypi/v/airan-phy-lab?style=flat-square&logo=pypi&logoColor=white&label=&color=4F46E5)
 
@@ -162,9 +162,9 @@ A whole PHY chain, CPU reference to CUDA, that you can run.
 A kernel-optimisation case study, and the judgement behind it.
 
 ![CUDA](https://img.shields.io/badge/-CUDA%2012.8-4F46E5?style=flat-square&logo=nvidia&logoColor=white)
-![Nsight](https://img.shields.io/badge/-Nsight%20Compute-4F46E5?style=flat-square)
+![Nsight](https://img.shields.io/badge/-Nsight-4F46E5?style=flat-square)
 ![sm_89](https://img.shields.io/badge/-sm__89-4F46E5?style=flat-square)
-![CuPy](https://img.shields.io/badge/-NumPy%20%2F%20CuPy-4F46E5?style=flat-square)
+![CuPy](https://img.shields.io/badge/-CuPy-4F46E5?style=flat-square)
 
 **Problem.** The textbook answer to a slow GEMM is shared-memory tiling. On a large-cache GPU that advice is often wrong, and the usual case studies never say when.
 
@@ -190,7 +190,7 @@ Deep RL against the industry baseline, scored honestly.
 ![PPO](https://img.shields.io/badge/-PPO-0D9488?style=flat-square)
 ![PyTorch](https://img.shields.io/badge/-PyTorch-0D9488?style=flat-square&logo=pytorch&logoColor=white)
 ![Gymnasium](https://img.shields.io/badge/-Gymnasium-0D9488?style=flat-square)
-![3GPP](https://img.shields.io/badge/-3GPP%20TS%2038.214-0D9488?style=flat-square)
+![3GPP](https://img.shields.io/badge/-3GPP%2038.214-0D9488?style=flat-square)
 
 **Problem.** Papers show RL beating link adaptation by comparing against an untuned baseline. Tune OLLA properly and the picture changes.
 
@@ -213,7 +213,7 @@ Federated compression, and the comparison that corrected itself.
 
 ![FedAvg](https://img.shields.io/badge/-FedAvg-0D9488?style=flat-square)
 ![CsiNet](https://img.shields.io/badge/-CsiNet-0D9488?style=flat-square)
-![ONNX](https://img.shields.io/badge/-ONNX%20Runtime-0D9488?style=flat-square&logo=onnx&logoColor=white)
+![ONNX](https://img.shields.io/badge/-ONNX-0D9488?style=flat-square&logo=onnx&logoColor=white)
 ![PyPI](https://img.shields.io/pypi/v/federated-csi-feedback?style=flat-square&logo=pypi&logoColor=white&label=&color=0D9488)
 
 **Problem.** Federated learning is often reported as free: same accuracy, better privacy. That conclusion usually comes from tuning the federated arm and not the centralised one.
@@ -244,7 +244,7 @@ Routing between a local fallback and remote specialists, decided by link quality
 ![PyTorch](https://img.shields.io/badge/-PyTorch-0D9488?style=flat-square&logo=pytorch&logoColor=white)
 ![Pre-registered](https://img.shields.io/badge/-Pre--registered-0D9488?style=flat-square)
 ![60 seeds](https://img.shields.io/badge/-60%20seeds-0D9488?style=flat-square)
-![ONNX](https://img.shields.io/badge/-ONNX%20Runtime-0D9488?style=flat-square&logo=onnx&logoColor=white)
+![ONNX](https://img.shields.io/badge/-ONNX-0D9488?style=flat-square&logo=onnx&logoColor=white)
 ![PyPI](https://img.shields.io/pypi/v/camoe?style=flat-square&logo=pypi&logoColor=white&label=&color=0D9488)
 
 **Problem.** An edge device can answer locally or send the query to a stronger remote model. If the radio link is poor, the remote answer arrives late or not at all — so the router should see the channel. The obvious objection is that any extra input would help, channel or not.
@@ -276,8 +276,8 @@ Routing between a local fallback and remote specialists, decided by link quality
 A friction-realistic execution benchmark, and a null result.
 
 ![PPO / SAC](https://img.shields.io/badge/-PPO%20%2F%20SAC-D97706?style=flat-square)
-![LOB](https://img.shields.io/badge/-Limit%20order%20book-D97706?style=flat-square)
-![Almgren-Chriss](https://img.shields.io/badge/-Almgren--Chriss-D97706?style=flat-square)
+![LOB](https://img.shields.io/badge/-Order%20book-D97706?style=flat-square)
+![Almgren-Chriss](https://img.shields.io/badge/-Almgren-D97706?style=flat-square)
 ![PyPI](https://img.shields.io/pypi/v/frix?style=flat-square&logo=pypi&logoColor=white&label=&color=D97706)
 
 **Problem.** Execution-RL results usually come from simulators that quietly make trading free. Remove queue position, fees and adverse selection, and almost anything beats TWAP.
@@ -302,7 +302,7 @@ The risk layer around a signal, not the signal.
 ![Walk-forward](https://img.shields.io/badge/-Walk--forward-D97706?style=flat-square)
 ![Risk parity](https://img.shields.io/badge/-Inverse%20vol-D97706?style=flat-square)
 ![Kill-switch](https://img.shields.io/badge/-Kill--switch-D97706?style=flat-square)
-![Python](https://img.shields.io/badge/-Python%203.10--3.12-D97706?style=flat-square&logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/-Python%203.10%2B-D97706?style=flat-square&logo=python&logoColor=white)
 
 **Problem.** Public trading repositories stop at a backtest. The hard part is what runs after you have a signal: detecting that the market changed character, and halting automatically at 3 a.m. when it did.
 
@@ -329,10 +329,10 @@ The risk layer around a signal, not the signal.
 
 A systematic cross-asset allocation system, iterated under out-of-sample discipline.
 
-![QuantConnect](https://img.shields.io/badge/-QuantConnect%20%2F%20LEAN-D97706?style=flat-square)
-![Cross-asset](https://img.shields.io/badge/-9%20asset%20universe-D97706?style=flat-square)
-![Vol target](https://img.shields.io/badge/-Vol%20target%2010%25-D97706?style=flat-square)
-![Paper trading](https://img.shields.io/badge/-Live%20paper%20trading-D97706?style=flat-square)
+![QuantConnect](https://img.shields.io/badge/-QuantConnect-D97706?style=flat-square)
+![Cross-asset](https://img.shields.io/badge/-9%20assets-D97706?style=flat-square)
+![Vol target](https://img.shields.io/badge/-Vol%20target-D97706?style=flat-square)
+![Paper trading](https://img.shields.io/badge/-Paper%20trading-D97706?style=flat-square)
 
 **Problem.** A backtest is a hypothesis. Most retail systematic strategies never get tested against data the model has not seen, and never state what would make them stop.
 
