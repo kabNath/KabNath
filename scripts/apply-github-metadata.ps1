@@ -74,10 +74,11 @@ $Blog = 'https://huggingface.co/Nathan226'
 # Each branch below is deleted only if the API confirms it is 0 commits ahead of main at
 # the moment the script runs. design/animated-3d is listed for after its PR is merged; the
 # guard refuses it until then, so running this early is harmless.
+# All three verified 0 commits ahead of main on 21 December 2026, after PR #5 merged.
 $MergedBranches = @(
-    @{ Repo = 'KabNath'; Branch = 'design/profile-3d' },        # verified 0 ahead, 3 behind
-    @{ Repo = 'KabNath'; Branch = 'fix/mobile-badge-widths' },  # verified 0 ahead, 1 behind
-    @{ Repo = 'KabNath'; Branch = 'design/animated-3d' }        # 6 ahead until PR #5 merges
+    @{ Repo = 'KabNath'; Branch = 'design/profile-3d' },
+    @{ Repo = 'KabNath'; Branch = 'fix/mobile-badge-widths' },
+    @{ Repo = 'KabNath'; Branch = 'design/animated-3d' }
 )
 
 Assert-Gh
