@@ -1,0 +1,25 @@
+name: Probe GitHub stats
+
+# Temporary. Runs the collector and prints what GitHub's API actually returns,
+# writing nothing, so the figures can be checked against the real profile page
+# before any card is drawn on them. Deleted once the real refresh workflow is in.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probe with the built-in token
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/github_stats.py --probe
