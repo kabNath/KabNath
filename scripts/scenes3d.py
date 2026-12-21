@@ -266,45 +266,57 @@ def sc_cuda(t, dark):
     A = INDIGO
     s = Scene()
     s.grid((-7, -5, 0), (14, 10), 28, 20, A, alpha=0.15 if dark else 0.24)
-    # memory hierarchy, a request climbing DRAM -> L2 -> SM
+    # a request climbing the memory hierarchy, DRAM -> L2 -> SM
     stage = (t * 3) % 3
-    for i, (w, lbl) in enumerate(((3.0, "dram"), (2.3, "l2"), (1.6, "sm"))):
-        hot = max(0.0, 1.0 - abs(stage - i) * 1.6)
+    for i, w in enumerate((3.0, 2.3, 1.6)):
+        hot = max(0.0, 1.0 - abs(stage - i) * 1.8)
         s.box((-6.2, -0.6 + i * 0.12, i * 0.8), (w, 1.7, 0.56),
-              body(A, 0.08 + 0.16 * i + 0.25 * hot, dark), edge=0.7,
-              emissive=0.35 * hot)
-    # three matrix planes: scatter -> tiles -> solid
+              body(A, 0.08 + 0.16 * i + 0.3 * hot, dark), edge=0.7, emissive=0.55 * hot)
+        if hot > 0.3:
+            s.plate((-6.2, -0.6 + i * 0.12, i * 0.8 + 0.565), (w, 1.7), A,
+                    emissive=0.3 + 0.6 * hot, alpha=0.5 + 0.4 * hot)
+    n = 8
     for k in range(3):
-        ox = -2.6 + k * 2.6
-        oy = -1.1
+        ox, oy = -2.6 + k * 2.6, -1.1
         s.plate((ox, oy, 0.6), (2.1, 2.1), deep(A, 0.09, dark), alpha=0.96, edge=0.7)
-        n = 8
-        if k == 0:                                   # naive: scattered threads
+        # a wavefront crosses every variant, so the difference between them is how much
+        # of the matrix each one lights at once, not whether anything moves
+        wave = ((t * 1.0) + k * 0.06) % 1.0
+        if k == 0:                                   # naive: one thread at a time
             s.grid((ox, oy, 0.61), (2.1, 2.1), n, n, wire(A, dark), alpha=0.3, fade=False)
-            rng = np.random.default_rng(5)
-            for _ in range(20):
-                i, j = rng.integers(0, n), rng.integers(0, n)
-                s.node((ox + 2.1 * (i + 0.5) / n, oy + 2.1 * (j + 0.5) / n, 0.64), 2.4,
-                       mul(A, 1.2), glow=0.2 + 0.8 * pulse(t, 3, rng.random()))
-        elif k == 1:                                 # tiled: 2x2 blocks sweeping
+            lead = int(wave * n * n)
+            for q in range(n * n):
+                d = (lead - q) % (n * n)
+                on = max(0.0, 1.0 - d / 9.0)
+                if on > 0.05:
+                    i, j = q % n, q // n
+                    s.plate((ox + 2.1 * j / n, oy + 2.1 * i / n, 0.625), (2.1 / n, 2.1 / n),
+                            A, emissive=0.25 + 0.6 * on, alpha=0.25 + 0.6 * on)
+        elif k == 1:                                 # tiled: a block at a time
             s.grid((ox, oy, 0.61), (2.1, 2.1), n, n, wire(A, dark), alpha=0.22, fade=False)
+            act = int(wave * 4) % 4
             for ti in range(2):
                 for tj in range(2):
-                    on = pulse(t, 2, (ti * 2 + tj) * 0.25)
+                    on = 1.0 if (ti * 2 + tj) == act else 0.12
                     s.plate((ox + 1.05 * ti, oy + 1.05 * tj, 0.625), (1.05, 1.05),
-                            A, emissive=0.18 + 0.45 * on, alpha=0.30 + 0.25 * on)
+                            A, emissive=0.18 + 0.6 * on, alpha=0.18 + 0.6 * on)
             s.grid((ox, oy, 0.64), (2.1, 2.1), 2, 2, mul(A, 1.5), alpha=0.85, width=1.6,
                    fade=False)
-        else:                                        # cuBLAS: a dense wavefront
+        else:                                        # cuBLAS: a broad diagonal front
             for i in range(n):
                 for j in range(n):
-                    ph = (i + j) / (2 * n)
-                    on = pulse(t, 1, -ph)
+                    ph = (i + j) / (2 * n - 1)
+                    d = (wave - ph) % 1.0
+                    on = max(0.0, 1.0 - d / 0.45)
                     s.plate((ox + 2.1 * j / n, oy + 2.1 * i / n, 0.625), (2.1 / n, 2.1 / n),
-                            A, emissive=0.25 + 0.55 * on, alpha=0.35 + 0.5 * on)
+                            A, emissive=0.2 + 0.7 * on, alpha=0.25 + 0.65 * on)
+        # throughput standpipe: relative height only, with a travelling highlight
         hgt = 0.5 + k * 0.95
-        s.box((ox + 2.25, oy + 0.7, 0.6), (0.45, 0.45, hgt), body(A, 0.2 + 0.18 * k, dark),
-              edge=0.8, emissive=0.1 + 0.1 * k)
+        s.box((ox + 2.25, oy + 0.7, 0.6), (0.45, 0.45, hgt),
+              body(A, 0.2 + 0.18 * k, dark), edge=0.8, emissive=0.12 + 0.12 * k)
+        zz = 0.6 + hgt * wave
+        s.plate((ox + 2.25, oy + 0.7, min(zz, 0.6 + hgt) + 0.003), (0.45, 0.45), A,
+                emissive=0.9, alpha=0.85)
     cam = Camera(eye=(6.0, -12.5, 6.4), target=(-0.3, -0.2, 0.9), fov=28, width=W, height=H)
     return s, cam, A, "CUDA kernels · profiling", "CUDA Channel Estimation"
 
