@@ -103,6 +103,78 @@ STACK = [
 ]
 
 
+# ----------------------------------------------------------------- the banner
+#
+# A row of icon-only tiles: a fixed slate tile with the technology's own brand
+# colour on it. A fixed tile is what makes brand colours usable at all — the
+# problem in the grid below is that the page behind a badge changes with the
+# theme, and here it does not.
+#
+# Brand colours that would not read on that tile are lightened towards white
+# until they do, rather than replaced by white, so the colour still belongs to
+# the technology. OpenTelemetry's #000000 has no hue to lighten and ends up
+# near-white, which is what its own dark-background logo does too.
+
+TILE_BG = "334155"
+MIN_CONTRAST = 2.6
+
+BANNER = [
+    ("Python", "python", "3776AB"),
+    ("PyTorch", "pytorch", "EE4C2C"),
+    ("Hugging Face", "huggingface", "FFD21E"),
+    ("NVIDIA CUDA", "nvidia", "76B900"),
+    ("ONNX", "onnx", "005CED"),
+    ("LangChain", "langchain", "7FC8FF"),
+    ("Neo4j", "neo4j", "4581C3"),
+    ("Qdrant", "qdrant", "DC244C"),
+    ("FastAPI", "fastapi", "009688"),
+    ("TypeScript", "typescript", "3178C6"),
+    ("React", "react", "61DAFB"),
+    ("PostgreSQL", "postgresql", "4169E1"),
+    ("Docker", "docker", "6172FF"),
+    ("Kubernetes", "kubernetes", "326CE5"),
+    ("OpenTelemetry", "opentelemetry", "000000"),
+    ("GitHub Actions", "githubactions", "2088FF"),
+]
+
+
+def _rgb(h: str) -> tuple[int, int, int]:
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def _luminance(rgb: tuple[int, int, int]) -> float:
+    def ch(v: float) -> float:
+        v /= 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (ch(c) for c in rgb)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a: str, b: str) -> float:
+    la, lb = _luminance(_rgb(a)), _luminance(_rgb(b))
+    hi, lo = max(la, lb), min(la, lb)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def readable(brand: str, on: str = TILE_BG) -> str:
+    """Brand colour, lightened just enough to be legible on the tile."""
+    r, g, b = _rgb(brand)
+    for _ in range(24):
+        if _contrast(f"{r:02X}{g:02X}{b:02X}", on) >= MIN_CONTRAST:
+            break
+        r, g, b = (min(255, int(c + (255 - c) * 0.16 + 4)) for c in (r, g, b))
+    return f"{r:02X}{g:02X}{b:02X}"
+
+
+def banner(height: int = 40) -> str:
+    tiles = []
+    for label, slug, brand in BANNER:
+        url = (f"https://img.shields.io/badge/%20-{TILE_BG}?style=for-the-badge"
+               f"&logo={slug}&logoColor={readable(brand)}")
+        tiles.append(f'<img src="{url}" height="{height}" alt="{label}">')
+    return "\n".join(tiles)
+
+
 def badge(label: str, slug: str | None, colour: str) -> str:
     # safe="" matters: an unencoded "/" would open a new path segment and the
     # shields URL would stop being a badge.
@@ -114,7 +186,10 @@ def badge(label: str, slug: str | None, colour: str) -> str:
 
 
 def main() -> int:
-    out = ['<table width="100%">']
+    # No <p> wrapper: markdown makes one HTML block of the contiguous <img>
+    # lines by itself, and <p> is not in the README's allowed-element list.
+    out = [banner(), ""]
+    out += ['<table width="100%">']
     for i in range(0, len(STACK), 2):
         out.append("<tr>")
         for domain, colour, items in STACK[i:i + 2]:
