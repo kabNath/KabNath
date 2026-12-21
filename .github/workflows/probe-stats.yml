@@ -32,9 +32,10 @@ jobs:
           python3 scripts/github_stats.py --data data/github_stats.json
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- data/github_stats.json; then
+          # git diff ignores untracked files, so stage first and then ask.
+          git add data/github_stats.json
+          if git diff --cached --quiet -- data/github_stats.json; then
             echo "unchanged"; exit 0
           fi
-          git add data/github_stats.json
           git commit -m "Fetch the real GitHub account statistics"
           git push
