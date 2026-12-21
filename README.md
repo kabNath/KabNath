@@ -2,7 +2,7 @@
 
 # Wendenda Nathanael Kaboré
 
-<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/hero.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-anim.webp"><img src="assets/profile/hero-anim-light.webp" width="100%" alt="Wendenda Nathanael Kaboré — AI Engineer and Researcher. An isometric diagram running left to right: datasets feeding a model, an agent routing to tools with a Merkle-tree attestation beneath it, and a GPU die feeding a stack of deployed services, over a faint lattice of wireless masts."></picture>
+<picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/hero.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-anim.webp"><img src="assets/profile/hero-anim-light.webp" width="680" alt="Continuously rotating 3D neural network globe with blue wave backdrop and animated data pulses, connected to LLM &amp; Agentic Systems, GPU Computing, and ML Systems, on a borderless white background."></picture>
 
 **AI Engineer &amp; Researcher**
 
@@ -42,7 +42,7 @@ AI systems end to end, and I publish the evidence that says how well they work.
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/boussole-assistant-ventes"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/boussole.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/boussole-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/boussole-anim.webp"><img src="assets/profile/projects/boussole-anim-light.webp" width="100%" alt="Boussole: a question enters a router that splits into a read-only SQL store and a hybrid retrieval index; both feed an evidence-validation gate that produces an answer with rows and citations, with two separate serving adapters below."></picture></a>
+<a href="https://github.com/kabNath/boussole-assistant-ventes"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/boussole.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/boussole-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/boussole-anim.webp"><img src="assets/profile/projects/boussole-anim-light.webp" width="100%" alt="Animated Boussole schematic: the dashboard question enters Ollama, read-only SQL and hybrid RAG feed an evidence-check gate, and the answer includes rows and citations; the separate SQL and agent adapter services are labelled below."></picture></a>
 
 ### [Boussole](https://github.com/kabNath/boussole-assistant-ventes)
 
@@ -66,7 +66,7 @@ Local-first BI copilot — the full lifecycle in one repository.
 </td>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/vidimus"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/vidimus.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/vidimus-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/vidimus-anim.webp"><img src="assets/profile/projects/vidimus-anim-light.webp" width="100%" alt="Vidimus: timestamped event chips on a baseline rise through a Merkle tree to a signed envelope, which an independent verifier checks across a dashed offline gap using a pinned trust key."></picture></a>
+<a href="https://github.com/kabNath/vidimus"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/vidimus.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/vidimus-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/vidimus-anim.webp"><img src="assets/profile/projects/vidimus-anim-light.webp" width="100%" alt="Animated Vidimus schematic: four trace hashes combine into a Merkle root, feed an Ed25519-signed report, and reach an offline verifier using a pinned issuer key; integrity is distinct from identity."></picture></a>
 
 ### [Vidimus](https://github.com/kabNath/vidimus)
 
@@ -94,7 +94,7 @@ A trust layer for agent and LLM evaluation.
 
 <div align="center">
 
-<a href="https://github.com/kabNath/spec-conformance-agentic"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/spec-conformance-agent.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/spec-conformance-agent-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/spec-conformance-agent-anim.webp"><img src="assets/profile/projects/spec-conformance-agent-anim-light.webp" width="48.5%" alt="Spec Conformance Agent: a stack of specification documents feeds a clause cross-reference graph, which feeds a verdict matrix whose rows are colour-coded as committed, cited or routed to human review."></picture></a>
+<a href="https://github.com/kabNath/spec-conformance-agentic"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/spec-conformance-agent.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/spec-conformance-agent-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/spec-conformance-agent-anim.webp"><img src="assets/profile/projects/spec-conformance-agent-anim-light.webp" width="48.5%" alt="Animated Spec Conformance Agent schematic: 3GPP/O-RAN and device documents enter a Neo4j clause walk, Qdrant is a fallback, and evidence guards route to a committed verdict or human review."></picture></a>
 
 ### [Spec Conformance Agent](https://github.com/kabNath/spec-conformance-agentic)
 
@@ -133,7 +133,7 @@ An agentic conformance engine over 3GPP and O-RAN specific­a­tions, on a full 
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab-anim.webp"><img src="assets/profile/projects/gpu-ai-ran-phy-lab-anim-light.webp" width="100%" alt="GPU AI-RAN PHY Lab: a GPU package and die with lit compute tiles emits lanes of complex IQ data into an OFDM resource grid with a regular pilot pattern, which links out to three sector antenna masts."></picture></a>
+<a href="https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/gpu-ai-ran-phy-lab-anim.webp"><img src="assets/profile/projects/gpu-ai-ran-phy-lab-anim-light.webp" width="100%" alt="Animated GPU AI-RAN PHY Lab schematic: an OFDM pilot grid feeds LS and GPU MMSE channel estimation, producing a reconstructed channel matrix compared with a CPU reference."></picture></a>
 
 ### [GPU AI-RAN PHY Lab](https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab)
 
@@ -157,7 +157,7 @@ A whole PHY chain, CPU reference to CUDA, that you can run.
 </td>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/cuda-phy-channel-estimation"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/cuda-phy-channel-estimation.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/cuda-phy-channel-estimation-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/cuda-phy-channel-estimation-anim.webp"><img src="assets/profile/projects/cuda-phy-channel-estimation-anim-light.webp" width="100%" alt="Three matrix planes showing the optimisation path — scattered single-thread work, shared-memory tiles, then a fully covered vendor-library block — beside a stepped DRAM, L2 and SM memory hierarchy, with relative throughput standpipes."></picture></a>
+<a href="https://github.com/kabNath/cuda-phy-channel-estimation"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/cuda-phy-channel-estimation.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/cuda-phy-channel-estimation-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/cuda-phy-channel-estimation-anim.webp"><img src="assets/profile/projects/cuda-phy-channel-estimation-anim-light.webp" width="100%" alt="Animated CUDA channel estimation schematic: one complex GEMM is illustrated by a single output thread, shared-memory tiles and cuBLAS compute scheduling, rather than measured throughput."></picture></a>
 
 ### [CUDA Channel Estimation](https://github.com/kabNath/cuda-phy-channel-estimation)
 
@@ -183,7 +183,7 @@ A kernel-optim­isa­tion case study, and the judgement behind it.
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/sionna-link-adaptation-drl"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/sionna-link-adaptation-drl.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/sionna-link-adaptation-drl-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/sionna-link-adaptation-drl-anim.webp"><img src="assets/profile/projects/sionna-link-adaptation-drl-anim-light.webp" width="100%" alt="A base-station mast transmits to a mobile terminal across a varying channel; ACK and NACK chips return along a dashed feedback path to a rising staircase of modulation-and-coding steps, beside a schematic error-rate curve."></picture></a>
+<a href="https://github.com/kabNath/sionna-link-adaptation-drl"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/sionna-link-adaptation-drl.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/sionna-link-adaptation-drl-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/sionna-link-adaptation-drl-anim.webp"><img src="assets/profile/projects/sionna-link-adaptation-drl-anim-light.webp" width="100%" alt="Animated link adaptation schematic: a varying wireless link produces ACK/NACK feedback, and PPO, OLLA and random policies select among 28 MCS indices; the implemented benchmark uses a NumPy BLER simulator."></picture></a>
 
 ### [Sionna Link Adaptation](https://github.com/kabNath/sionna-link-adaptation-drl)
 
@@ -207,7 +207,7 @@ Deep RL against the industry baseline, scored honestly.
 </td>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/federated-csi-feedback"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/federated-csi-feedback.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/federated-csi-feedback-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/federated-csi-feedback-anim.webp"><img src="assets/profile/projects/federated-csi-feedback-anim-light.webp" width="100%" alt="Four client terminals, each with its own local encoder and a visibly different channel signature, send updates along arcs converging on a central aggregation node, which broadcasts back and produces a reconstructed angular-delay CSI map."></picture></a>
+<a href="https://github.com/kabNath/federated-csi-feedback"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/federated-csi-feedback.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/federated-csi-feedback-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/federated-csi-feedback-anim.webp"><img src="assets/profile/projects/federated-csi-feedback-anim-light.webp" width="100%" alt="Animated federated CSI schematic: clients with heterogeneous channel representations send local model updates to FedAvg, then receive broadcast global weights while raw CSI stays local."></picture></a>
 
 ### [Federated CSI Feedback](https://github.com/kabNath/federated-csi-feedback)
 
@@ -235,7 +235,7 @@ Federated compression, and the comparison that corrected itself.
 
 <div align="center">
 
-<a href="https://github.com/kabNath/Camoe"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/camoe.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/camoe-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/camoe-anim.webp"><img src="assets/profile/projects/camoe-anim-light.webp" width="48.5%" alt="A router reading a channel-quality gauge chooses between a nearby local fallback expert and, across a long wireless hop, a cluster of larger remote specialist experts reached by paths of differing weight."></picture></a>
+<a href="https://github.com/kabNath/Camoe"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/camoe.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/camoe-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/camoe-anim.webp"><img src="assets/profile/projects/camoe-anim-light.webp" width="48.5%" alt="Animated CAMoE schematic: channel quality conditions a gate between an on-device fallback expert and remote specialist experts reached by a wireless hop."></picture></a>
 
 ### [CAMoE — Channel-Aware Mixture-of-Experts](https://github.com/kabNath/Camoe)
 
@@ -271,7 +271,7 @@ Routing between a local fallback and remote specialists, decided by link quality
 <tr>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/frix-project"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/frix.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/frix-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/frix-anim.webp"><img src="assets/profile/projects/frix-anim-light.webp" width="100%" alt="Two opposing staircases of order-book depth around a marked spread, an execution schedule of child orders along a horizon ribbon, and three policy lanes feeding a stacked cost-attribution block."></picture></a>
+<a href="https://github.com/kabNath/frix-project"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/frix.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/frix-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/frix-anim.webp"><img src="assets/profile/projects/frix-anim-light.webp" width="100%" alt="Animated FRIX schematic: bid and ask depth, child order schedules and price, fee and adverse-selection cost components change illustratively; no strategy performance is asserted."></picture></a>
 
 ### [FRIX](https://github.com/kabNath/frix-project)
 
@@ -295,7 +295,7 @@ A friction-realistic execution benchmark, and a null result.
 </td>
 <td width="50%" valign="top">
 
-<a href="https://github.com/kabNath/Market-regime-engine"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/market-regime-engine.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/market-regime-engine-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/market-regime-engine-anim.webp"><img src="assets/profile/projects/market-regime-engine-anim-light.webp" width="100%" alt="Six indicator columns feed a classifier that emits four regime tiles at different elevations — bull, neutral, bear and crisis — into a slatted risk gate topped by a kill-switch, with bounded exposure leaving it."></picture></a>
+<a href="https://github.com/kabNath/Market-regime-engine"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/market-regime-engine.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/market-regime-engine-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/market-regime-engine-anim.webp"><img src="assets/profile/projects/market-regime-engine-anim-light.webp" width="100%" alt="Animated market regime engine schematic: six indicators feed four market regimes and a risk-control module with exposure limits and an illustrative crisis halt."></picture></a>
 
 ### [Market Regime Engine](https://github.com/kabNath/Market-regime-engine)
 
@@ -323,7 +323,7 @@ The risk layer around a signal, not the signal.
 
 <div align="center">
 
-<a href="https://github.com/kabNath/AI-Capital"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/ai-capital.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/ai-capital-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/ai-capital-anim.webp"><img src="assets/profile/projects/ai-capital-anim-light.webp" width="48.5%" alt="Nine cross-asset tracks feed a scoring block; three selected assets rise out of the field into inverse-volatility weights, pass vol-target and hard-cap chevrons, and resolve into a single stacked allocation column."></picture></a>
+<a href="https://github.com/kabNath/AI-Capital"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/projects/ai-capital.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/projects/ai-capital-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/projects/ai-capital-anim.webp"><img src="assets/profile/projects/ai-capital-anim-light.webp" width="48.5%" alt="Animated AI-Capital schematic: nine cross-asset candidates are ranked by momentum, filtered to three assets, and passed to risk-bounded allocation in a paper-trading workflow."></picture></a>
 
 ### [AI-Capital](https://github.com/kabNath/AI-Capital)
 
@@ -406,4 +406,4 @@ PhD candidate at **National Taipei University of Technology**. Ten peer-reviewed
 
 [LinkedIn](https://www.linkedin.com/in/wendenda-nathanael-kabore-87b7b3272/) · [ORCID](https://orcid.org/0009-0006-8255-8711) · [Hugging Face](https://huggingface.co/Nathan226) · [Email](mailto:nooptanio2007@gmail.com) · Taipei, Taiwan
 
-<sub>Artwork is original, generated by <a href="scripts/render_profile_assets.py">scripts/render_profile_assets.py</a>; no diagram depicts a measured value. Every figure quoted here is reconciled with its source in <a href="docs/PROFILE_CLAIMS.md">docs/PROFILE_CLAIMS.md</a>, and <a href="scripts/check_profile.py">scripts/check_profile.py</a> verifies the links, assets and markup.</sub>
+<sub>Artwork is original: the banner and the eleven project illustrations are rendered from code by <a href="scripts/profile_motion/">scripts/profile_motion/</a>, which carries the renderers, the wave backdrop and the licensed fonts. Motion is illustrative — no frame is a recording of an inference run, a benchmark or a market feed, and the banner shows research domains rather than one deployed system. No diagram depicts a measured value. Every figure quoted here is reconciled with its source in <a href="docs/PROFILE_CLAIMS.md">docs/PROFILE_CLAIMS.md</a>, and <a href="scripts/check_profile.py">scripts/check_profile.py</a> verifies the links, assets and markup.</sub>
