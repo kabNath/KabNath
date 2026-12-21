@@ -17,17 +17,6 @@ From research and model training to evaluation, deployment and observability.
 Build, train, evaluate, optimise and ship AI systems end to end, and I publish the evidence that says how well they work.
 
 ---
-## What I build
-
-**Models.** LoRA/QLoRA supervised fine-tuning, GRPO/RLVR and distil­la­tion experiments on Qwen2.5, NF4 · BF16 · GGUF quant­isa­tion, ONNX export, and WebAssembly inference that runs a 1.5B model client-side with no serving endpoint.
-
-**Agents.** Bounded LangGraph state machines, tool use with step and query budgets, vectorless clause-graph retrieval over Neo4j, hybrid dense/sparse RAG, determ­in­istic citation guards, abstention and human-review routing.
-
-**Systems.** CUDA C++ kernels with cuSolver and cuBLAS, Nsight Compute profiling, Docker and Compose, Helm and Kubernetes, MLflow, Prometheus, Grafana, OpenTelemetry, Terraform, GitHub Actions, four packages published to PyPI.
-
-**Evidence.** Held-out protocols with Wilson and bootstrap intervals, pre-regis­tra­tion with a smallest effect size fixed before the first seed, matched controls, Merkle-chained traces and Ed25519 attestation. When a result does not survive re-measurement, the repository withdraws it and says so — several here do. Every figure on this page is reconciled with its source in [`docs/PROFILE_CLAIMS.md`](docs/PROFILE_CLAIMS.md).
-
----
 
 ## LLM, Agentic AI & AI Assurance
 
