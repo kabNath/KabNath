@@ -13,7 +13,7 @@ on:
       - .github/workflows/probe-stats.yml
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   probe:
@@ -24,13 +24,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Fetch
+      - name: Fetch and commit the data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 scripts/github_stats.py --data /tmp/github_stats.json
-          python3 scripts/github_stats.py --probe
-      - uses: actions/upload-artifact@v4
-        with:
-          name: github-stats
-          path: /tmp/github_stats.json
+          set -euo pipefail
+          python3 scripts/github_stats.py --data data/github_stats.json
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- data/github_stats.json; then
+            echo "unchanged"; exit 0
+          fi
+          git add data/github_stats.json
+          git commit -m "Fetch the real GitHub account statistics"
+          git push
