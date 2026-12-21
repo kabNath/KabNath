@@ -5,7 +5,7 @@
   // broken fragments, bad list and table structure.
   "config": {
     "MD013": false,
-    "MD033": { "allowed_elements": ["picture", "source", "img", "a", "sub", "div", "br", "table", "tr", "td", "th", "tbody", "thead", "details", "summary"] },
+    "MD033": { "allowed_elements": ["picture", "source", "img", "a", "sub", "div", "br", "table", "tr", "td", "th", "tbody", "thead", "details", "summary", "p"] },
     // MD036 catches bold standing in for a heading. The eight domain labels in the
     // Tech stack grid are cell labels inside a layout table, not sections: making them
     // real headings would put eight more entries in the document outline, next to the

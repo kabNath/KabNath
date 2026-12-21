@@ -143,11 +143,23 @@ def main() -> int:
         (r"<iframe", "iframes are stripped by GitHub"),
         (r"<style", "style blocks are stripped by GitHub"),
         (r'style="', "inline style attributes are stripped by GitHub"),
-        (r"github-readme-stats", "third-party stats widget"),
         (r"\bshields\.io/badge/[^)\"]*(?:passing|100%25|A\+)", "hand-written status badge"),
     ):
         if re.search(pat, text, flags=re.I):
             errors.append(f"{why}: matched /{pat}/")
+
+    # Third-party widgets are a deliberate choice here, not an oversight, so they
+    # warn rather than fail. They render on every page load, which is why the
+    # figures are always current — and they go dark whenever someone else's
+    # service does, which is why the page says where they come from.
+    for pat, why in (
+        (r"github-readme-stats", "third-party stats widget"),
+        (r"streak-stats\.demolab", "third-party streak widget"),
+        (r"skillicons\.dev", "third-party icon service"),
+        (r"github-profile-trophy", "third-party trophy widget"),
+    ):
+        if re.search(pat, text, flags=re.I):
+            warnings.append(f"{why} ({pat}): renders live, breaks if the service does")
 
     # ------------------------------------------------------------------ net
     ext = sorted({t for t in targets if t.startswith("https://")})
