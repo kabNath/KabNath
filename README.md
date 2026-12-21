@@ -491,6 +491,7 @@ repository in full, whose Python generates illustrations and whose WebP files ar
 not evidence. Private and university work is not here, so these figures are a floor, not a
 total.
 
+<!-- github-cards:begin -->
 <picture>
 <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/profile/cards/activity-cards-mobile.svg">
 <source media="(max-width: 500px)" srcset="assets/profile/cards/activity-cards-mobile-light.svg">
@@ -498,12 +499,8 @@ total.
 <img src="assets/profile/cards/activity-cards-light.svg" width="100%" alt="Three cards generated from the git history of 11 public repositories. Engineering footprint: 11 repositories, 195 commits authored by kabNath, 10 with CI, 7 release tags, 11 licensed, 12 languages. Most used languages by bytes of source: Python 67.7%, TypeScript 13.4%, HTML 7.1%, JavaScript 6.0%. Commits per month, most recent six: 26-05 25, 26-06 27, 26-07 22, 26-10 82, 26-12 39. Current streak 1 days, longest 2. Counted from 2026-05-14; assistant and tooling commits excluded; this profile repository excluded from language bytes.">
 </picture>
 
-**Without the image:** 11 public project repositories ·
-195 commits authored · 10 of
-11 with CI · 7 release tags ·
-11 of 11 licensed · 12
-languages, led by Python 67.7%, TypeScript 13.4%, HTML 7.1%, JavaScript 6.0% · current streak 1 days, longest
-2.
+**Without the image:** 11 public project repositories · 195 commits authored · 10 of 11 with CI · 7 release tags · 11 of 11 licensed · 12 languages, led by Python 67.7%, TypeScript 13.4%, HTML 7.1%, JavaScript 6.0% · current streak 1 days, longest 2. Counted from 2026-05-14; 88 commits by assistants and tooling excluded.
+<!-- github-cards:end -->
 
 ---
 

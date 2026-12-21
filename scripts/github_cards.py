@@ -309,8 +309,9 @@ def card_stats(d: dict, t: dict, w=460, h=250, uid="s") -> str:
                  f'text-anchor="end" fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>')
         y += 23
     span = f' · since {d["first_commit"]}' if d["first_commit"] else ""
-    note = (f'git history{span}' if w < 420 else
-            f'from git history{span} · {d["generated_utc"]}')
+    # No generation timestamp here: it would change the file on every run.
+    # data/github_cards.json carries generated_utc for anyone who wants it.
+    note = f'git history{span}' if w < 420 else f'from git history{span}'
     return foot(p, w, h, t, note)
 
 
@@ -443,9 +444,17 @@ FOOT_H = 30
 
 
 def _provenance(d: dict) -> str:
+    """One line saying what the cards count.
+
+    The range ends at the last counted commit rather than at today, so the
+    rendered files are a pure function of the measured data. That is what lets
+    the refresh workflow decide "did anything change?" with a plain diff, and
+    keeps it from committing a new timestamp every week for nothing.
+    """
     first = d["first_commit"] or "?"
+    last = max(d["commits_by_day"]) if d["commits_by_day"] else "?"
     return (f'{len(d["repositories"])} public repositories · commits authored by '
-            f'{d["owner"]} · {first} to {dt.date.today().isoformat()} · '
+            f'{d["owner"]} · {first} to {last} · '
             f'assistant and tooling commits excluded')
 
 
@@ -516,6 +525,100 @@ def _alt(d: dict) -> str:
     )
 
 
+
+# ------------------------------------------------------------- README syncing
+#
+# The cards are not the only place these numbers appear: the image's alt text
+# and the plain-text summary under it carry them too, and a refresh that moved
+# the SVGs without moving those would leave the page contradicting itself. Both
+# live between markers so this script owns them.
+
+BEGIN = "<!-- github-cards:begin -->"
+END = "<!-- github-cards:end -->"
+CARD_DIR = "assets/profile/cards"
+
+
+def readme_block(d: dict) -> str:
+    alt = _alt(d).replace('"', "&quot;")
+    langs = list(d["languages"].items())
+    total = sum(v for _, v in langs) or 1
+    top = ", ".join(f"{k} {100*v/total:.1f}%" for k, v in langs[:4])
+    n = len(d["repositories"])
+    return "\n".join([
+        BEGIN,
+        "<picture>",
+        f'<source media="(max-width: 500px) and (prefers-color-scheme: dark)" '
+        f'srcset="{CARD_DIR}/activity-cards-mobile.svg">',
+        f'<source media="(max-width: 500px)" '
+        f'srcset="{CARD_DIR}/activity-cards-mobile-light.svg">',
+        f'<source media="(prefers-color-scheme: dark)" '
+        f'srcset="{CARD_DIR}/activity-cards.svg">',
+        f'<img src="{CARD_DIR}/activity-cards-light.svg" width="100%" alt="{alt}">',
+        "</picture>",
+        "",
+        f'**Without the image:** {n} public project repositories · '
+        f'{d["commits_owner_total"]} commits authored · {d["repos_with_ci"]} of {n} '
+        f'with CI · {d["release_tags"]} release tags · {d["repos_licensed"]} of {n} '
+        f'licensed · {len(d["languages"])} languages, led by {top} · current streak '
+        f'{d["streak_current"]} days, longest {d["streak_longest"]}. Counted from '
+        f'{d["first_commit"]}; {sum(d["commits_other_authors"].values())} commits by '
+        f'assistants and tooling excluded.',
+        END,
+    ])
+
+
+def sync_readme(d: dict, path: pathlib.Path) -> bool:
+    """Rewrite the generated block in README.md. True if the file changed."""
+    text = path.read_text(encoding="utf-8")
+    if BEGIN not in text or END not in text:
+        raise SystemExit(f"{path}: markers {BEGIN} / {END} not found")
+    before = text[: text.index(BEGIN)]
+    after = text[text.index(END) + len(END):]
+    new = before + readme_block(d) + after
+    if new == text:
+        return False
+    path.write_text(new, encoding="utf-8")
+    return True
+
+
+def validate(out: pathlib.Path, data_path: pathlib.Path, d: dict) -> None:
+    """Refuse to hand anything to git that is not a usable file.
+
+    A workflow that commits whatever the renderer produced will eventually commit
+    an empty or truncated SVG, and the profile will show a broken image until
+    somebody notices.
+    """
+    import xml.etree.ElementTree as ET
+
+    expected = {"activity-cards.svg", "activity-cards-light.svg",
+                "activity-cards-mobile.svg", "activity-cards-mobile-light.svg"}
+    found = {p.name for p in out.glob("*.svg")}
+    if missing := expected - found:
+        raise SystemExit(f"missing generated cards: {sorted(missing)}")
+    if extra := found - expected:
+        raise SystemExit(f"unexpected files in {out}: {sorted(extra)}")
+
+    for name in sorted(expected):
+        path = out / name
+        size = path.stat().st_size
+        if size < 2048:
+            raise SystemExit(f"{name}: {size} bytes, too small to be a real card")
+        root = ET.parse(path).getroot()            # raises on malformed XML
+        w, h = root.get("width"), root.get("height")
+        if not w or not h or int(w) < 100 or int(h) < 100:
+            raise SystemExit(f"{name}: implausible canvas {w}x{h}")
+        if not root.findtext("{http://www.w3.org/2000/svg}desc"):
+            raise SystemExit(f"{name}: no <desc>, the card would be inaccessible")
+
+    loaded = json.loads(data_path.read_text(encoding="utf-8"))
+    for key in ("repositories", "languages", "commits_by_day", "commits_owner_total"):
+        if not loaded.get(key):
+            raise SystemExit(f"{data_path}: {key} is empty")
+    if loaded["commits_owner_total"] != d["commits_owner_total"]:
+        raise SystemExit("written data disagrees with what was measured")
+    print(f"  validated 4 cards and {data_path}")
+
+
 COMPOSITIONS = {"activity-cards": compose_desktop,
                 "activity-cards-mobile": compose_mobile}
 
@@ -525,6 +628,7 @@ def main() -> int:
     ap.add_argument("--cache", default=".cache/repos")
     ap.add_argument("--out", default="assets/profile/cards")
     ap.add_argument("--data", default="data/github_cards.json")
+    ap.add_argument("--readme", default="README.md")
     args = ap.parse_args()
 
     cache = pathlib.Path(args.cache)
@@ -541,6 +645,13 @@ def main() -> int:
             path = out / f"{name}{suffix}.svg"
             path.write_text(fn(data, t), encoding="utf-8")
             print(f"  {path}  {path.stat().st_size/1024:.1f} KB")
+
+    validate(out, pathlib.Path(args.data), data)
+
+    if sync_readme(data, pathlib.Path(args.readme)):
+        print(f"  {args.readme} block updated")
+    else:
+        print(f"  {args.readme} already current")
 
     excluded = sum(data["commits_other_authors"].values())
     print(f"\n  {data['commits_owner_total']} commits by {OWNER}; "
