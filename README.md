@@ -18,15 +18,15 @@ I train, evaluate, optimise and ship AI systems end to end, and I publish the ev
 
 ## What I build
 
-**Models.** LoRA/QLoRA supervised fine-tuning, GRPO/RLVR and distillation experiments on Qwen2.5, NF4 · BF16 · GGUF quantisation, ONNX export, and WebAssembly inference that runs a 1.5B model client-side with no serving endpoint.
+**Models.** LoRA/QLoRA supervised fine-tuning, GRPO/RLVR and distil­la­tion experiments on Qwen2.5, NF4 · BF16 · GGUF quant­isa­tion, ONNX export, and WebAssembly inference that runs a 1.5B model client-side with no serving endpoint.
 
-**Agents.** Bounded LangGraph state machines, tool use with step and query budgets, vectorless clause-graph retrieval over Neo4j, hybrid dense/sparse RAG, deterministic citation guards, abstention and human-review routing.
+**Agents.** Bounded LangGraph state machines, tool use with step and query budgets, vectorless clause-graph retrieval over Neo4j, hybrid dense/sparse RAG, determ­in­istic citation guards, abstention and human-review routing.
 
 **Systems.** CUDA C++ kernels with cuSolver and cuBLAS, Nsight Compute profiling, Docker and Compose, Helm and Kubernetes, MLflow, Prometheus, Grafana, OpenTelemetry, Terraform, GitHub Actions, four packages published to PyPI.
 
-**Evidence.** Held-out protocols with Wilson and bootstrap intervals, pre-registration with a smallest effect size fixed before the first seed, matched controls, Merkle-chained traces and Ed25519 attestation. When a result does not survive re-measurement, the repository withdraws it and says so — several here do. Every figure on this page is reconciled with its source in [`docs/PROFILE_CLAIMS.md`](docs/PROFILE_CLAIMS.md).
+**Evidence.** Held-out protocols with Wilson and bootstrap intervals, pre-regis­tra­tion with a smallest effect size fixed before the first seed, matched controls, Merkle-chained traces and Ed25519 attestation. When a result does not survive re-measurement, the repository withdraws it and says so — several here do. Every figure on this page is reconciled with its source in [`docs/PROFILE_CLAIMS.md`](docs/PROFILE_CLAIMS.md).
 
-**Research.** Ten peer-reviewed publications, eight in IEEE venues, on multi-agent and federated deep reinforcement learning for UAV-assisted, RIS-assisted and space–air–ground networks.
+**Research.** Ten peer-reviewed public­a­tions, eight in IEEE venues, on multi-agent and federated deep rein­force­ment learning for UAV-assisted, RIS-assisted and space–air–ground networks.
 
 ---
 
@@ -49,13 +49,13 @@ Local-first BI copilot — the full lifecycle in one repository.
 
 **Problem.** Business users cannot write SQL, and an LLM that writes it for them will also invent the numbers it reports.
 
-- Fine-tuned **two adapters** from Qwen2.5-1.5B — text-to-SQL and agentic — through SFT, GRPO/RLVR and distillation.
-- Built a **numeric verification gate**: the prose answer is checked against the rows the query actually returned, over a read-only connection.
+- Fine-tuned **two adapters** from Qwen2.5-1.5B — text-to-SQL and agentic — through SFT, GRPO/RLVR and distil­la­tion.
+- Built a **numeric veri­fic­a­tion gate**: the prose answer is checked against the rows the query actually returned, over a read-only connection.
 - Shipped the quantised model to **WebAssembly**: the live demo runs real inference in your browser with no endpoint.
 
-**Measured**, 139 held-out cases: SQL task success **44/139 (31.65%)**, Wilson 95% 24.5–39.8. Agent correct-answer episodes **28/139 (20.14%)**. Full denominators, the conditional 28/33 score and the failure modes are in the [evaluation report](https://github.com/kabNath/boussole-assistant-ventes/blob/master/results/2026-12-19-final/README.md).
+**Measured**, 139 held-out cases: SQL task success **44/139 (31.65%)**, Wilson 95% 24.5–39.8. Agent correct-answer episodes **28/139 (20.14%)**. Full denom­in­ators, the conditional 28/33 score and the failure modes are in the [evaluation report](https://github.com/kabNath/boussole-assistant-ventes/blob/master/results/2026-12-19-final/README.md).
 
-[Repo](https://github.com/kabNath/boussole-assistant-ventes) · [Live demo](https://huggingface.co/spaces/Nathan226/Boussole-Demo) · [Models](https://huggingface.co/Nathan226/Boussole-SQL-1.5B) · [Dataset](https://huggingface.co/datasets/Nathan226/Boussole-Dataset) · [Architecture](https://github.com/kabNath/boussole-assistant-ventes/blob/master/docs/ARCHITECTURE.md)
+[Repo](https://github.com/kabNath/boussole-assistant-ventes) · [Live demo](https://huggingface.co/spaces/Nathan226/Boussole-Demo) · [Models](https://huggingface.co/Nathan226/Boussole-SQL-1.5B) · [Dataset](https://huggingface.co/datasets/Nathan226/Boussole-Dataset) · [Archi­tec­ture](https://github.com/kabNath/boussole-assistant-ventes/blob/master/docs/ARCHITECTURE.md)
 
 </td>
 <td width="50%" valign="top">
@@ -71,15 +71,15 @@ A trust layer for agent and LLM evaluation.
 ![OpenTelemetry](https://img.shields.io/badge/-OTel-7C3AED?style=flat-square&logo=opentelemetry&logoColor=white)
 ![Apache 2.0](https://img.shields.io/badge/-Apache%202.0-7C3AED?style=flat-square)
 
-**Problem.** An evaluation report is a claim about the past. Nothing in the usual observability stack lets a third party check it was not edited after the fact.
+**Problem.** An evaluation report is a claim about the past. Nothing in the usual observ­ab­ility stack lets a third party check it was not edited after the fact.
 
 - **Tamper-evident traces**: every interaction hashed and chained into a Merkle tree, RFC 6962 scheme, with the legacy rule still verifiable.
 - **Calibrated metrics**: each score carries a bootstrap interval and an inter-judge agreement κ, not a bare point estimate.
-- **Offline verification**: Ed25519 attestations checked against a pinned issuer key by a single-file browser verifier — no backend, no CDN.
+- **Offline veri­fic­a­tion**: Ed25519 attest­a­tions checked against a pinned issuer key by a single-file browser verifier — no backend, no CDN.
 
 **Scope, stated by the tool itself.** A signature proves integrity, not identity, and `verify` prints exactly which checks it ran and which it skipped. [Known limitations](https://github.com/kabNath/vidimus#known-limitations).
 
-[Repo](https://github.com/kabNath/vidimus) · [Architecture](https://github.com/kabNath/vidimus/blob/main/ARCHITECTURE.md) · [Browser verifier](https://github.com/kabNath/vidimus/blob/main/verifier/index.html) · [Used in production by Spec Conformance Agent](https://github.com/kabNath/spec-conformance-agentic)
+[Repo](https://github.com/kabNath/vidimus) · [Archi­tec­ture](https://github.com/kabNath/vidimus/blob/main/ARCHITECTURE.md) · [Browser verifier](https://github.com/kabNath/vidimus/blob/main/verifier/index.html) · [Used in production by Spec Conformance Agent](https://github.com/kabNath/spec-conformance-agentic)
 
 </td>
 </tr>
@@ -94,7 +94,7 @@ A trust layer for agent and LLM evaluation.
 
 ### [Spec Conformance Agent](https://github.com/kabNath/spec-conformance-agentic)
 
-An agentic conformance engine over 3GPP and O-RAN specifications, on a full production stack.
+An agentic conformance engine over 3GPP and O-RAN specific­a­tions, on a full production stack.
 
 ![LangGraph](https://img.shields.io/badge/-LangGraph-0EA5E9?style=flat-square)
 ![Neo4j](https://img.shields.io/badge/-Neo4j-0EA5E9?style=flat-square&logo=neo4j&logoColor=white)
@@ -104,14 +104,14 @@ An agentic conformance engine over 3GPP and O-RAN specifications, on a full prod
 ![MCP](https://img.shields.io/badge/-MCP%20server-0EA5E9?style=flat-square)
 ![Terraform](https://img.shields.io/badge/-Terraform-0EA5E9?style=flat-square&logo=terraform&logoColor=white)
 
-**Problem.** Checking a device implementation against a 3GPP specification means an engineer cross-reading thousands of clauses. The first pass is mechanical, but an LLM doing it will cite clauses that do not say what it claims.
+**Problem.** Checking a device imple­ment­a­tion against a 3GPP specific­a­tion means an engineer cross-reading thousands of clauses. The first pass is mechanical, but an LLM doing it will cite clauses that do not say what it claims.
 
 - **Retrieval without embeddings as the primary path**: a clause cross-reference graph in Neo4j is walked directly, with Qdrant vector similarity only as a bounded fallback. Not chunk-and-embed RAG.
-- **Deterministic guards that run before any verdict commits.** The supporting excerpt must appear *verbatim* in the ingested clause, whitespace-normalised, at least four words — otherwise the verdict is forced to *insufficient evidence*. A `gap` additionally requires a shall/must sentence on the requirement's subject **and** agreement from a verifier in a different model family; same family, and it goes to a human.
-- **Confidence calibrated against a reference set**, not taken from the model: tranche accuracy with a Wilson interval, and any tranche under ten reference items is marked uncalibrated and routed to review.
+- **Determ­in­istic guards that run before any verdict commits.** The supporting excerpt must appear *verbatim* in the ingested clause, whitespace-normalised, at least four words — otherwise the verdict is forced to *insuf­fi­cient evidence*. A `gap` addi­tion­ally requires a shall/must sentence on the requirement's subject **and** agreement from a verifier in a different model family; same family, and it goes to a human.
+- **Confidence calibrated against a reference set**, not taken from the model: tranche accuracy with a Wilson interval, and any tranche under ten reference items is marked uncal­ib­rated and routed to review.
 - **The whole stack is wired, nothing is a placeholder**: Clerk multi-tenancy, Prisma / PostgreSQL, Cloudinary, an MCP server with signed per-call records, Terraform and an OIDC deploy workflow.
 
-**Measured**, two passes over a 40-item expert gold set built from a 266-clause TS 38.331 v19.3.0 extract: committed verdicts were right **21/22** and **22/23** (Wilson 78–99 and 79–99), while **45.0%** and **42.5%** of requirements were deliberately routed to human review. That trade — high precision bought with coverage — is the design. Both passes score the same 40 items and those items were visible while the guards were written, so this is a self-built benchmark, not an independent evaluation; it is document-level review, not radio conformance certification. [Full protocol and limits](https://github.com/kabNath/spec-conformance-agentic/blob/main/EVAL.md).
+**Measured**, two passes over a 40-item expert gold set built from a 266-clause TS 38.331 v19.3.0 extract: committed verdicts were right **21/22** and **22/23** (Wilson 78–99 and 79–99), while **45.0%** and **42.5%** of require­ments were delib­er­ately routed to human review. That trade — high precision bought with coverage — is the design. Both passes score the same 40 items and those items were visible while the guards were written, so this is a self-built benchmark, not an independent evaluation; it is document-level review, not radio conformance certi­fic­a­tion. [Full protocol and limits](https://github.com/kabNath/spec-conformance-agentic/blob/main/EVAL.md).
 
 [Repo](https://github.com/kabNath/spec-conformance-agentic) · [Evaluation](https://github.com/kabNath/spec-conformance-agentic/blob/main/EVAL.md) · [MCP integration](https://github.com/kabNath/spec-conformance-agentic/blob/main/docs/INTEGRATION.md) · [Self-hosting](https://github.com/kabNath/spec-conformance-agentic/blob/main/docs/SELF_HOSTING.md)
 
@@ -142,9 +142,9 @@ A whole PHY chain, CPU reference to CUDA, that you can run.
 
 - **Custom CUDA MMSE estimation** with cuSolver and cuBLAS, against a NumPy/CuPy reference held to ~1e-4.
 - **Standards-based link simulation** with Sionna 5G LDPC and TR38.901 TDL, feeding link adaptation from measured curves.
-- **Published as a package** with a release and a browser lab that reimplements the CPU path in JavaScript and self-checks against the Python reference vectors — the demo reports agreement to ~1e-7.
+- **Published as a package** with a release and a browser lab that reim­ple­ments the CPU path in JavaScript and self-checks against the Python reference vectors — the demo reports agreement to ~1e-7.
 
-**Measured.** Corrected CPU experiments give a **+2.4 to +3.9 dB** MMSE gain with linear pilot interpolation. The earlier headline GPU speedup is **withdrawn pending re-measurement** — two RTX 4090 records disagree by 5.3× and the write-up says why. [Discrepancy note](https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab/blob/main/results/BENCHMARK_DISCREPANCY.md).
+**Measured.** Corrected CPU experiments give a **+2.4 to +3.9 dB** MMSE gain with linear pilot inter­pol­a­tion. The earlier headline GPU speedup is **withdrawn pending re-measurement** — two RTX 4090 records disagree by 5.3× and the write-up says why. [Discrepancy note](https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab/blob/main/results/BENCHMARK_DISCREPANCY.md).
 
 [Repo](https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab) · [Live demo](https://huggingface.co/spaces/Nathan226/airan-ofdm-static) · [PyPI](https://pypi.org/project/airan-phy-lab/) · [Release](https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab/releases/latest) · [Technical guide](https://github.com/kabNath/gpu-accelerated-ai-ran-phy-lab/blob/main/docs/TECHNICAL_GUIDE.md)
 
@@ -155,7 +155,7 @@ A whole PHY chain, CPU reference to CUDA, that you can run.
 
 ### [CUDA Channel Estimation](https://github.com/kabNath/cuda-phy-channel-estimation)
 
-A kernel-optimisation case study, and the judgement behind it.
+A kernel-optim­isa­tion case study, and the judgement behind it.
 
 ![CUDA](https://img.shields.io/badge/-CUDA%2012.8-4F46E5?style=flat-square&logo=nvidia&logoColor=white)
 ![Nsight](https://img.shields.io/badge/-Nsight-4F46E5?style=flat-square)
@@ -166,9 +166,9 @@ A kernel-optimisation case study, and the judgement behind it.
 
 - Took the **batched complex GEMM** at the heart of MMSE down the canonical path: naive → shared-memory tiled → cuBLAS, all three checked against a double-precision CPU reference.
 - **Explained the result instead of reporting it**: the 512 KB Wiener matrix and 8 MB batches fit inside the 4090's 72 MB L2, so the naive kernel is already L2-served and tiling has little DRAM traffic to cut.
-- **Published the falsification recipe** — the exact Nsight Compute metrics and commands to confirm or refute that claim.
+- **Published the falsi­fic­a­tion recipe** — the exact Nsight Compute metrics and commands to confirm or refute that claim.
 
-**Measured** at N=256, B=4096, complex64, RTX 4090, sm_89: cuBLAS **2.50×** the naive kernel, tiling only **1.14×**, all variants agreeing with the CPU reference to ~1.7e-7. One configuration, no generalisation claimed.
+**Measured** at N=256, B=4096, complex64, RTX 4090, sm_89: cuBLAS **2.50×** the naive kernel, tiling only **1.14×**, all variants agreeing with the CPU reference to ~1.7e-7. One config­ur­a­tion, no gener­al­isa­tion claimed.
 
 [Repo](https://github.com/kabNath/cuda-phy-channel-estimation) · [Profiling method](https://github.com/kabNath/cuda-phy-channel-estimation/blob/main/profiling/nsight.md)
 
@@ -191,7 +191,7 @@ Deep RL against the industry baseline, scored honestly.
 **Problem.** Papers show RL beating link adaptation by comparing against an untuned baseline. Tune OLLA properly and the picture changes.
 
 - Built a **self-contained PPO agent** and a **tuned OLLA baseline** over the full 28-index 3GPP MCS table, under non-stationary SNR with handover-style ±8 dB jumps.
-- Kept the simulator **behind one interface** so the NumPy calibrated-BLER backend and a Sionna GPU backend are interchangeable.
+- Kept the simulator **behind one interface** so the NumPy calibrated-BLER backend and a Sionna GPU backend are inter­change­able.
 - Reported the **head-to-head table rather than a headline**.
 
 **Measured.** OLLA leads at 5, 10, 15 and 20 dB; PPO matches it only at 0 dB (126 ± 113 vs 128 ± 114, 40 episodes per point) and beats random across the range. The result worth noting is that PPO gets there from ACK/NACK feedback alone in ~3 minutes of CPU training. The Sionna backend is an integration sketch, not the simulator behind these runs.
@@ -214,11 +214,11 @@ Federated compression, and the comparison that corrected itself.
 
 **Problem.** Federated learning is often reported as free: same accuracy, better privacy. That conclusion usually comes from tuning the federated arm and not the centralised one.
 
-- Built a **CsiNet-style autoencoder** over an angular-delay representation with IID and non-IID partitioning and FedAvg aggregation.
+- Built a **CsiNet-style autoencoder** over an angular-delay repres­ent­a­tion with IID and non-IID parti­tioning and FedAvg aggregation.
 - **Tuned both arms on a separate validation split** and re-ran the comparison, which overturned the project's own earlier parity claim.
 - Exported **four model arms to ONNX** — centralised, federated IID, federated non-IID, local-only — so the browser demo compares all four on a channel you generate, with a PyTorch reference self-check.
 
-**Measured.** Centralised leads by **0.544 dB NMSE**, 95% bootstrap CI [−0.720, −0.307], over four evaluation seeds, one tuning seed and a limited grid. Channels are synthetic, not a standardised 3GPP simulator. [Fair comparison report](https://github.com/kabNath/federated-csi-feedback/blob/main/results/FAIR_COMPARISON.md).
+**Measured.** Centralised leads by **0.544 dB NMSE**, 95% bootstrap CI [−0.720, −0.307], over four evaluation seeds, one tuning seed and a limited grid. Channels are synthetic, not a stand­ard­ised 3GPP simulator. [Fair comparison report](https://github.com/kabNath/federated-csi-feedback/blob/main/results/FAIR_COMPARISON.md).
 
 [Repo](https://github.com/kabNath/federated-csi-feedback) · [Live demo](https://huggingface.co/spaces/Nathan226/federated-csi-static) · [Model](https://huggingface.co/Nathan226/federated-csi-feedback) · [PyPI](https://pypi.org/project/federated-csi-feedback/)
 
@@ -259,7 +259,7 @@ Routing between a local fallback and remote specialists, decided by link quality
 
 ---
 
-## Quantitative ML & Decision Systems
+## Quant­it­ative ML & Decision Systems
 
 <table width="100%">
 <tr>
@@ -280,7 +280,7 @@ A friction-realistic execution benchmark, and a null result.
 
 - Built the **friction model first**: matching and queue contention, exchange fees, partial fills, latency, and adverse selection charged over an explicit horizon.
 - Benchmarked **classical schedules against PPO/SAC and an LLM meta-controller** under one shared cost model.
-- **Decomposed implementation shortfall** into price, fees and adverse selection — the browser demo shows a passive strategy with the lowest fees and the worst total, which is the whole argument for the split.
+- **Decomposed imple­ment­a­tion shortfall** into price, fees and adverse selection — the browser demo shows a passive strategy with the lowest fees and the worst total, which is the whole argument for the split.
 
 **Measured.** No learned policy beat the selected classical reference on the reported BTC and ETH windows; the LLM was run on BTC only. The repository marks those real-data estimates **provisional** — the reference was chosen on the test set and has not been recomputed under the corrected protocol.
 
@@ -300,13 +300,13 @@ The risk layer around a signal, not the signal.
 ![Kill-switch](https://img.shields.io/badge/-Kill--switch-D97706?style=flat-square)
 ![Python](https://img.shields.io/badge/-Python%203.10%2B-D97706?style=flat-square&logo=python&logoColor=white)
 
-**Problem.** Public trading repositories stop at a backtest. The hard part is what runs after you have a signal: detecting that the market changed character, and halting automatically at 3 a.m. when it did.
+**Problem.** Public trading repos­it­ories stop at a backtest. The hard part is what runs after you have a signal: detecting that the market changed character, and halting auto­mat­ic­ally at 3 a.m. when it did.
 
 - A **six-indicator classifier** over BULL / NEUTRAL / BEAR / CRISIS with hard crisis gates that override the score, so a tail event is never labelled merely bearish. Every call explains itself itself.
-- **Risk plumbing**: inverse-volatility weights, a portfolio volatility target, a gross exposure cap and top-N concentration.
+- **Risk plumbing**: inverse-volatility weights, a portfolio volatility target, a gross exposure cap and top-N concen­tra­tion.
 - **Look-ahead made impossible, not just avoided**: the walk-forward protocol is enforced by a unit test, and frictions are charged on every unit of turnover.
 
-**Measured** on the demo strategy over synthetic tapes: 0 bps round-trip gives CAGR +0.49%, Sharpe 0.10; at 20 bps it is CAGR −0.41% — the cost drag is the point. Stress scenarios cut drawdown to −16% to −26% against −65% for the asset. These are illustrative runs, not an out-of-sample backtest, and the repository is a sanitised extraction with no proprietary alpha in it.
+**Measured** on the demo strategy over synthetic tapes: 0 bps round-trip gives CAGR +0.49%, Sharpe 0.10; at 20 bps it is CAGR −0.41% — the cost drag is the point. Stress scenarios cut drawdown to −16% to −26% against −65% for the asset. These are illus­trative runs, not an out-of-sample backtest, and the repository is a sanitised extraction with no proprietary alpha in it.
 
 [Repo](https://github.com/kabNath/Market-regime-engine)
 
@@ -334,9 +334,9 @@ A systematic cross-asset allocation system, iterated under out-of-sample discipl
 
 - **Multi-frequency decision loop**: monthly full rebalance, a daily CRISIS check that forces 95% into short treasuries on high volatility with weak breadth, a weekly opportunity scan, and a trailing-drawdown monitor three times a week.
 - **Scoring on two axes** — cross-sectional rank and volatility-normalised momentum over 1/3/12 months — then top-3 selection with a correlation filter, inverse-volatility weights, per-asset caps, a 10% volatility target and a 95% hard cap.
-- **Variants rejected on evidence**: extended universes, different concentration levels and macro overlays were all tested and dropped, with the bias audit (look-ahead, weight-cap, volatility-estimation pitfalls) written up rather than summarised.
+- **Variants rejected on evidence**: extended universes, different concen­tra­tion levels and macro overlays were all tested and dropped, with the bias audit (look-ahead, weight-cap, volatility-estimation pitfalls) written up rather than summarised.
 
-**Measured**, 2010–2026: CAGR **12.46%**, max drawdown **−17.1%**, Sharpe **0.633**, Calmar 0.729, beta vs SPY 0.325. These are **backtest** figures and the repository treats them as hypotheses; the out-of-sample record is **paper trading** begun in May 2026. No realised return and no managed capital are claimed, and the public repository is a representative architecture sample.
+**Measured**, 2010–2026: CAGR **12.46%**, max drawdown **−17.1%**, Sharpe **0.633**, Calmar 0.729, beta vs SPY 0.325. These are **backtest** figures and the repository treats them as hypotheses; the out-of-sample record is **paper trading** begun in May 2026. No realised return and no managed capital are claimed, and the public repository is a repres­ent­ative archi­tec­ture sample.
 
 [Repo](https://github.com/kabNath/AI-Capital) · [Methodology](https://github.com/kabNath/AI-Capital/blob/main/docs/methodology.md) · [Metrics](https://github.com/kabNath/AI-Capital/blob/main/results/metrics-table.md)
 
@@ -348,13 +348,13 @@ A systematic cross-asset allocation system, iterated under out-of-sample discipl
 
 ## Research
 
-PhD candidate at **National Taipei University of Technology**. Ten peer-reviewed publications, eight in IEEE venues, on multi-agent and federated deep reinforcement learning for UAV-assisted, RIS-assisted and space–air–ground integrated networks. Member of the NVIDIA 6G Developer Program.
+PhD candidate at **National Taipei University of Technology**. Ten peer-reviewed public­a­tions, eight in IEEE venues, on multi-agent and federated deep rein­force­ment learning for UAV-assisted, RIS-assisted and space–air–ground integrated networks. Member of the NVIDIA 6G Developer Program.
 
 | Year | Venue | Work |
 |---|---|---|
 | 2026 | IEEE Open Journal of Vehicular Technology | Joint trajectory and RIS phase-shift design for RIS-assisted SAGIN: an FL-MADRL approach · [DOI](https://doi.org/10.1109/OJVT.2026.3668772) |
 | 2025 | IEEE Internet of Things Journal | Joint UAV 3D trajectory and resource allocation for integrated LEO satellite and multi-UAV marine IoT networks · [DOI](https://doi.org/10.1109/JIOT.2025.3598332) |
-| 2024 | IEEE Open Journal of Vehicular Technology | Multi-agent deep RL for joint 3D trajectories and phase shifts in RIS-assisted UAV communications · [DOI](https://doi.org/10.1109/OJVT.2024.3486197) |
+| 2024 | IEEE Open Journal of Vehicular Technology | Multi-agent deep RL for joint 3D traject­ories and phase shifts in RIS-assisted UAV commu­nic­a­tions · [DOI](https://doi.org/10.1109/OJVT.2024.3486197) |
 | 2025 | IEEE VTC2025-Fall | Optimizing drone base station deployment and RIS phase-shifts in SAGIN through deep RL · [DOI](https://doi.org/10.1109/vtc2025-fall65116.2025.11310283) |
 | 2026 | IEEE CCNC | UAV-enabled ISAC for fish-school detection using a vision transformer and deep RL · [DOI](https://doi.org/10.1109/ccnc65079.2026.11366523) |
 
