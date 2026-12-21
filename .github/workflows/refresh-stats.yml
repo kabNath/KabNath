@@ -1,0 +1,106 @@
+name: Refresh GitHub activity
+
+# Fetches the account's real statistics from GitHub's own APIs once a day,
+# redraws the four activity compositions and the figures quoted in README.md,
+# and commits only when something actually moved.
+#
+# Tokens: the built-in GITHUB_TOKEN is enough for public contributions and is
+# all this needs. To count private ones as well, the account owner enables
+# "Include private contributions on my profile" in GitHub settings and adds a
+# token with the read:user scope as the PROFILE_STATS_TOKEN secret; the
+# collector picks it up automatically when it exists. No token is written to
+# any file in this repository, and none is required for the workflow to run.
+#
+# If GitHub's API is unavailable the collector keeps the last verified figures
+# and marks them stale with the date they were verified, rather than inventing
+# anything or publishing zeroes.
+
+on:
+  schedule:
+    - cron: "41 5 * * *"        # daily, 05:41 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/github_stats.py"
+      - "scripts/stats_cards.py"
+      - ".github/workflows/refresh-stats.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the account statistics
+        env:
+          # PROFILE_STATS_TOKEN is optional; the collector falls back to the
+          # built-in token, which sees public contributions only.
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/github_stats.py --data data/github_stats.json
+
+      # Draws the four compositions and rewrites the block between the
+      # github-stats markers in README.md — alt text and the one-line summary
+      # included — then validates every file it wrote. A broken render fails
+      # the step rather than reaching the commit.
+      - name: Draw and validate the cards
+        run: |
+          python3 scripts/stats_cards.py \
+            --data data/github_stats.json \
+            --out assets/profile/cards \
+            --readme README.md
+
+      - name: Check the profile page
+        run: python3 scripts/check_profile.py --root .
+
+      - name: Lint the markdown
+        run: npx --yes markdownlint-cli2 "README.md" "docs/*.md"
+
+      - name: Commit only when a figure moved
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Stage first: git diff ignores untracked files, so a new file would
+          # otherwise be reported as no change.
+          git add -A assets/profile/cards data/github_stats.json README.md
+
+          if git diff --cached --quiet -- assets/profile/cards README.md; then
+            if git diff --cached --quiet -- data/github_stats.json; then
+              echo "Nothing changed at all."
+              exit 0
+            fi
+            # The data file always carries a new fetch time; only a real
+            # difference is worth a commit.
+            before="$(git show HEAD:data/github_stats.json \
+                      | jq -S 'del(.fetched_utc, .stale_checked_utc)')"
+            after="$(jq -S 'del(.fetched_utc, .stale_checked_utc)' data/github_stats.json)"
+            if [ "$before" = "$after" ]; then
+              echo "Only the fetch time moved; leaving the tree alone."
+              git restore --staged --worktree data/github_stats.json
+              exit 0
+            fi
+          fi
+
+          git commit -m "Refresh the GitHub activity cards
+
+          Fetched from GitHub's API. The cards, data/github_stats.json and the
+          figures quoted in README.md are written in one pass, so none of them
+          can go stale alone."
+          git push
+          echo "Pushed $(git rev-parse --short HEAD)."
