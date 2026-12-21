@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+assets/profile/*.tmp.png
+assets/profile/projects/*.tmp.png

@@ -1,0 +1,13 @@
+{
+  // A GitHub profile README is not an 80-column document and needs the HTML that
+  // GitHub's sanitiser keeps (<picture>, sized <img>, <sub>). Everything else stays on,
+  // including the rules that catch real defects: duplicate headings, empty links,
+  // broken fragments, bad list and table structure.
+  "config": {
+    "MD013": false,
+    "MD033": { "allowed_elements": ["picture", "source", "img", "a", "sub", "div", "br"] },
+    "MD041": false,
+    "MD060": false
+  },
+  "globs": ["README.md", "docs/*.md"]
+}
