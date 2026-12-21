@@ -166,12 +166,19 @@ def readable(brand: str, on: str = TILE_BG) -> str:
     return f"{r:02X}{g:02X}{b:02X}"
 
 
-def banner(height: int = 40) -> str:
+def banner(width: int = 56) -> str:
+    """A row of icon tiles.
+
+    Sized with `width`, not `height`: GitHub's own stylesheet resolves a
+    rendered image's height itself, so `height="40"` is ignored and the tile
+    stays at its natural 35x28. Measured on the live page, `width="56"` gives a
+    56x40 tile — which is the shape this row wants.
+    """
     tiles = []
     for label, slug, brand in BANNER:
         url = (f"https://img.shields.io/badge/%20-{TILE_BG}?style=for-the-badge"
                f"&logo={slug}&logoColor={readable(brand)}")
-        tiles.append(f'<img src="{url}" height="{height}" alt="{label}">')
+        tiles.append(f'<img src="{url}" width="{width}" alt="{label}">')
     return "\n".join(tiles)
 
 
