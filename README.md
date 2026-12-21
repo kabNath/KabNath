@@ -448,7 +448,7 @@ cost, and out-of-sample discipline.
 <source media="(max-width: 500px) and (prefers-color-scheme: dark)" srcset="assets/profile/cards/github-activity-mobile.svg">
 <source media="(max-width: 500px)" srcset="assets/profile/cards/github-activity-mobile-light.svg">
 <source media="(prefers-color-scheme: dark)" srcset="assets/profile/cards/github-activity.svg">
-<img src="assets/profile/cards/github-activity-light.svg" width="100%" alt="GitHub activity for kabNath, from GitHub's own API, covering 2025-12-21 to 2026-12-21. 343 contributions, 278 commits, 53 pull requests, 12 repositories contributed to, 1 star earned. Issues and pull request reviews are zero and are not shown. Most used languages by GitHub Linguist: Python 60.7%, Jupyter Notebook 11.6%, TypeScript 11.4%, HTML 6.1%. Contribution calendar: 19 active days of 366. Streak computed from that calendar, not a GitHub counter: current 1 days, longest 4.">
+<img src="assets/profile/cards/github-activity-light.svg" width="100%" alt="GitHub activity for kabNath, from GitHub's own API, covering 2025-12-21 to 2026-12-21. 343 contributions, 278 commits, 53 pull requests, 12 repositories contributed to, 1 star earned. Issues and pull request reviews are zero and are not shown. Most used languages by GitHub Linguist: Python 60.7%, Jupyter Notebook 11.6%, TypeScript 11.4%, HTML 6.1%. Total contributions 343, over 19 active days. Streaks computed from the contribution calendar, not a GitHub counter: current 1 days, longest 4.">
 </picture>
 
 <sub>343 contributions · 278 commits · 53 pull requests · 12 repositories · Python 60.7%, Jupyter Notebook 11.6%, TypeScript 11.4% · streak 1/4 days · 2025-12-21 to 2026-12-21</sub>

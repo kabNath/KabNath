@@ -100,8 +100,7 @@ def foot(parts, w, h, t, note) -> str:
 def card_stats(d, t, w, h, uid) -> str:
     """Only the counters that have something in them."""
     ly = d["last_year"]
-    rows = [("Contributions", ly["contributions"]),
-            ("Commits", ly["commits"]),
+    rows = [("Commits", ly["commits"]),
             ("Pull requests", ly["prs"]),
             ("Repositories contributed to", ly["repos_contributed"]),
             ("Stars earned", d["stars_earned"])]
@@ -110,13 +109,16 @@ def card_stats(d, t, w, h, uid) -> str:
     omitted = [n for n, k in (("issues", "issues"), ("reviews", "reviews")) if not ly[k]]
 
     p = frame(w, h, t, INDIGO, "GitHub stats", "last 12 months", uid)
-    y = 90
+    # Space the rows to the card rather than at a fixed pitch: with the
+    # contribution total moved to the wide card, a fixed pitch left a gap.
+    step = max(24.0, min(32.0, (h - 112) / max(1, len(rows))))
+    y = 92
     for i, (label, value) in enumerate(rows):
         p.append(f'<g class="fx" style="animation-delay:{i*70}ms">'
                  f'<text x="22" y="{y}" font-size="13" fill="{t["dim"]}">{esc(label)}</text>'
                  f'<text x="{w-22}" y="{y}" font-size="16" font-weight="700" '
                  f'text-anchor="end" fill="{t["text"]}" font-family="{MONO}">{value}</text></g>')
-        y += 26
+        y += step
     if w < 420:
         note = f'{ly["window_from"]} to {ly["window_to"]}'
     else:
@@ -164,86 +166,46 @@ def card_languages(d, t, w, h, uid) -> str:
                 f'{total/1024/1024:.1f} MB across {d["public_repos"]} public repositories')
 
 
-def card_calendar(d, t, w, h, uid, weeks=53) -> str:
-    cal = {dt.date.fromisoformat(k): v for k, v in d["calendar"].items()}
-    last = max(cal)
-    start = last - dt.timedelta(days=last.weekday()) - dt.timedelta(weeks=weeks - 1)
-    peak = max(cal.values()) or 1
-    steps = t["cal"]
+def card_totals(d, t, w, h, uid) -> str:
+    """Contributions and the two streaks, side by side.
 
-    p = frame(w, h, t, TEAL, "Contribution calendar", "github contributions", uid)
-    avail = w - 48
-    pitch = avail / weeks
-    cell = max(4.0, pitch - 2.4)
-    x0, y0 = 24.0, 84.0
-    shown_total = 0
-    month_at = {}
-    for wk in range(weeks):
-        col = []
-        for wd in range(7):
-            day = start + dt.timedelta(weeks=wk, days=wd)
-            if day not in cal:
-                continue
-            n = cal[day]
-            shown_total += n
-            if n == 0:
-                fill = steps[0]
-            else:
-                fill = steps[1] if n <= max(1, peak * .15) else (
-                    steps[2] if n <= max(2, peak * .5) else steps[3])
-            col.append(f'<rect x="{x0 + wk*pitch:.1f}" y="{y0 + wd*(cell+2.4):.1f}" '
-                       f'width="{cell:.1f}" height="{cell:.1f}" rx="2" fill="{fill}"/>')
-            if day.day <= 7 and wd == 0:
-                month_at[wk] = day.strftime("%b")
-        if col:
-            p.append(f'<g class="cal" style="animation-delay:{wk*9}ms">{"".join(col)}</g>')
-
-    ly = y0 + 7 * (cell + 2.4) + 13
-    every = 1 if weeks <= 30 else 2
-    for i, (wk, name) in enumerate(sorted(month_at.items())):
-        if i % every:
-            continue
-        p.append(f'<text x="{x0 + wk*pitch:.1f}" y="{ly:.1f}" font-size="9" '
-                 f'fill="{t["faint"]}" font-family="{MONO}">{name}</text>')
-
-    # The legend shares the footnote line at the right, where nothing else is;
-    # on the month line it would land on top of the autumn labels.
-    fy = h - 14
-    legend_x = w - 132
-    if w < 420:
-        return foot(p, w, h, t,
-                    f'{shown_total} contributions · last {weeks} weeks')
-    p.append(f'<text x="{legend_x - 26}" y="{fy}" font-size="9" fill="{t["faint"]}" '
-             f'font-family="{MONO}">less</text>')
-    for i, c in enumerate(steps):
-        p.append(f'<rect x="{legend_x + i*13}" y="{fy-8}" width="9" height="9" rx="2" fill="{c}"/>')
-    p.append(f'<text x="{legend_x + 4*13 + 4}" y="{fy}" font-size="9" fill="{t["faint"]}" '
-             f'font-family="{MONO}">more</text>')
-
-    span = f'{weeks} weeks' if weeks < 53 else '12 months'
-    return foot(p, w, h, t, f'{shown_total} contributions over the last {span}')
-
-
-def card_streak(d, t, w, h, uid) -> str:
-    """Secondary by design: a strip, not a hero."""
-    s = d["streak"]
-    p = frame(w, h, t, AMBER, "Contribution streak", "derived from the calendar", uid)
+    The streaks sit here rather than on a card of their own: beside the
+    contribution total they read as context, which is what they are, instead of
+    as a headline.
+    """
+    ly, s = d["last_year"], d["streak"]
+    p = frame(w, h, t, AMBER, "Contributions and streaks", "last 12 months", uid)
     wide = w > 420
-    items = [("Current", f'{s["current"]} d', ""),
-             ("Longest", f'{s["longest"]} d',
+    items = [("Total contributions", f'{ly["contributions"]}',
+              f'{ly["window_from"]} → {ly["window_to"]}'),
+             ("Current streak", f'{s["current"]} d', ""),
+             ("Longest streak", f'{s["longest"]} d',
               f'{s["longest_from"]} → {s["longest_to"]}' if s["longest_from"] else "")]
-    for i, (label, value, sub) in enumerate(items):
-        cx = 24 + i * ((w - 48) / 2)
-        p.append(f'<g class="fx" style="animation-delay:{i*90}ms">'
-                 f'<text x="{cx}" y="92" font-size="10" fill="{t["faint"]}" '
-                 f'letter-spacing="0.4">{esc(label.upper())}</text>'
-                 f'<text x="{cx}" y="116" font-size="19" font-weight="700" '
-                 f'fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>'
-                 + (f'<text x="{cx + (74 if wide else 0)}" y="{116 if wide else 134}" '
-                    f'font-size="10" fill="{t["dim"]}" font-family="{MONO}">{esc(sub)}</text>'
-                    if sub else "") + "</g>")
-    note = ("consecutive days · not a GitHub counter" if w < 420 else
-            "consecutive days with a contribution · not a GitHub counter")
+    if wide:
+        for i, (label, value, sub) in enumerate(items):
+            cx = 26 + i * ((w - 52) / 3)
+            if i:
+                p.append(f'<line x1="{cx - 22}" y1="80" x2="{cx - 22}" y2="{h - 34}" '
+                         f'stroke="{t["line"]}"/>')
+            p.append(f'<g class="fx" style="animation-delay:{i*90}ms">'
+                     f'<text x="{cx}" y="104" font-size="10" fill="{t["faint"]}" '
+                     f'letter-spacing="0.4">{esc(label.upper())}</text>'
+                     f'<text x="{cx}" y="134" font-size="26" font-weight="700" '
+                     f'fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>'
+                     + (f'<text x="{cx}" y="154" font-size="9.5" fill="{t["dim"]}" '
+                        f'font-family="{MONO}">{esc(sub)}</text>' if sub else "") + "</g>")
+    else:
+        y = 96
+        for i, (label, value, sub) in enumerate(items):
+            p.append(f'<g class="fx" style="animation-delay:{i*90}ms">'
+                     f'<text x="24" y="{y}" font-size="11" fill="{t["dim"]}">{esc(label)}</text>'
+                     f'<text x="{w-24}" y="{y}" font-size="17" font-weight="700" '
+                     f'text-anchor="end" fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>'
+                     + (f'<text x="24" y="{y+15}" font-size="9" fill="{t["faint"]}" '
+                        f'font-family="{MONO}">{esc(sub)}</text>' if sub else "") + "</g>")
+            y += 34 if sub else 26
+    note = ("streaks derived from the calendar · not a GitHub counter" if wide else
+            "streaks derived · not a GitHub counter")
     return foot(p, w, h, t, note)
 
 
@@ -274,9 +236,9 @@ def _alt(d) -> str:
         f'pull requests, {ly["repos_contributed"]} repositories contributed to, '
         f'{d["stars_earned"]} star earned. Issues and pull request reviews are zero and '
         f'are not shown. Most used languages by GitHub Linguist: {top}. '
-        f'Contribution calendar: {active} active days of {len(d["calendar"])}. '
-        f'Streak computed from that calendar, not a GitHub counter: current '
-        f'{s["current"]} days, longest {s["longest"]}.'
+        f'Total contributions {ly["contributions"]}, over {active} active days. '
+        f'Streaks computed from the contribution calendar, not a GitHub counter: '
+        f'current {s["current"]} days, longest {s["longest"]}.'
     )
 
 
@@ -289,14 +251,11 @@ def _svg(w, h, t, body, desc) -> str:
 
 def compose_desktop(d, t, w=860) -> str:
     col = (w - GAP) // 2
-    top, cal_h, st_h = 236, 242, 148
-    y = 0
+    top, st_h = 224, 182
     parts = [f'<g transform="translate(0,0)">{card_stats(d, t, col, top, "a")}</g>',
              f'<g transform="translate({col+GAP},0)">{card_languages(d, t, col, top, "b")}</g>']
     y = top + GAP
-    parts.append(f'<g transform="translate(0,{y})">{card_calendar(d, t, w, cal_h, "c")}</g>')
-    y += cal_h + GAP
-    parts.append(f'<g transform="translate(0,{y})">{card_streak(d, t, w, st_h, "e")}</g>')
+    parts.append(f'<g transform="translate(0,{y})">{card_totals(d, t, w, st_h, "e")}</g>')
     y += st_h
     parts.append(f'<text x="2" y="{y+20}" font-size="10" fill="{t["faint"]}" '
                  f'font-family="{MONO}">{esc(_provenance(d))}</text>')
@@ -305,11 +264,10 @@ def compose_desktop(d, t, w=860) -> str:
 
 def compose_mobile(d, t, w=330) -> str:
     y, parts = 0, []
-    for fn, uid, hh, kw in ((card_stats, "a", 236, {}),
-                            (card_languages, "b", 238, {}),
-                            (card_calendar, "c", 212, {"weeks": 26}),
-                            (card_streak, "e", 166, {})):
-        parts.append(f'<g transform="translate(0,{y})">{fn(d, t, w, hh, uid, **kw)}</g>')
+    for fn, uid, hh in ((card_stats, "a", 212),
+                        (card_languages, "b", 238),
+                        (card_totals, "e", 206)):
+        parts.append(f'<g transform="translate(0,{y})">{fn(d, t, w, hh, uid)}</g>')
         y += hh + GAP
     lines = _provenance(d).split(" · ")
     for i, line in enumerate(lines):
