@@ -98,9 +98,9 @@ foreach ($repo in $Topics.Keys) {
     if (-not $add) { Write-Host "  = $repo (nothing to add)"; continue }
     Write-Host "  - $repo  +$($add -join ', ')" -ForegroundColor Yellow
     if ($PSCmdlet.ShouldProcess("$owner/$repo", "add topics: $($add -join ', ')")) {
-        $args = @()
-        foreach ($t in $add) { $args += '--add-topic'; $args += $t }
-        gh repo edit "$owner/$repo" @args | Out-Null
+        $ghArgs = @()
+        foreach ($t in $add) { $ghArgs += '--add-topic'; $ghArgs += $t }
+        gh repo edit "$owner/$repo" @ghArgs | Out-Null
         Write-Host "      done" -ForegroundColor Green
     }
 }
