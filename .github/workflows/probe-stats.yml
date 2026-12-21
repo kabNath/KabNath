@@ -24,7 +24,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Probe with the built-in token
+      - name: Fetch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/github_stats.py --probe
+        run: |
+          python3 scripts/github_stats.py --data /tmp/github_stats.json
+          python3 scripts/github_stats.py --probe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: github-stats
+          path: /tmp/github_stats.json
