@@ -1,8 +1,26 @@
 # Vidimus packaging audit — PyPI name collision
 
 **Date:** 21 December 2026. **Repository audited:** `kabNath/vidimus` at `41e45d5`.
-**Status:** fix prepared locally on the branch `fix/pypi-distribution-name`, built and
-installed in a clean virtual environment. **Nothing published to PyPI.**
+**Status:** fix prepared on the branch `fix/pypi-distribution-name`, built and installed in
+a clean virtual environment. **Nothing published to PyPI. `vidimus-audit` does not exist on
+PyPI and must not be described as published.**
+
+**Paused, 21 December 2026.** Vidimus and Spec Conformance Agent are being taken further —
+architecture, performance, independent evaluation — before either is released. Until that
+work resumes:
+
+- Pull requests `vidimus#3`, `vidimus#4` and `spec-conformance-agentic#5` stay open and
+  unmerged.
+- No release is tagged and nothing is published to PyPI or TestPyPI.
+- Every branch, fix and test already made is kept. Nothing is deleted or rebased.
+
+What is verified and waiting, so it does not have to be redone: the rename to
+`vidimus-audit` with `import vidimus` and the `vidimus` command unchanged; the `0.1.0a4`
+version bump; wheel and sdist that build, install in fresh virtual environments and pass
+`twine check`; 199 tests passing with the optional SDKs present; the dependency-resolution
+fix in `resolve-vidimus-ref.sh`; and a Trusted Publishing workflow that carries no secret.
+The name `vidimus-audit` was free on PyPI when last checked (21 December 2026) and should be
+re-checked before any release.
 
 ---
 
