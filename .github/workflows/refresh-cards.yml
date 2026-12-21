@@ -59,7 +59,7 @@ jobs:
           fi
           substantive=$(git diff -U0 -- assets/profile/cards data/github_cards.json \
             | grep -E '^[+-][^+-]' \
-            | grep -vE 'generated_utc|UTC<|[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC' \
+            | grep -vE 'generated_utc|[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC|to [0-9]{4}-[0-9]{2}-[0-9]{2}' \
             | wc -l)
           if [ "$substantive" -eq 0 ]; then
             echo "Only the timestamp moved; leaving the tree alone."

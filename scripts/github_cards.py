@@ -247,12 +247,16 @@ def esc(s: str) -> str:
     return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
 
 
-def frame(w: int, h: int, t: dict, accent: str, title: str, eyebrow: str) -> list[str]:
-    """Shared card chrome: ground plane, accent bloom, title block."""
-    gid = f"g{abs(hash(title)) % 99999}"
+def frame(w: int, h: int, t: dict, accent: str, title: str, eyebrow: str,
+          uid: str = "") -> list[str]:
+    """One card's chrome, as elements only — no <svg> wrapper.
+
+    Cards are composed into a single SVG, so each returns a fragment that a
+    <g transform> can place. Gradient ids are suffixed per card, because two
+    cards in one document cannot share an id.
+    """
+    gid = f"g{uid or abs(hash(title)) % 99999}"
     p = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
-        f'viewBox="0 0 {w} {h}" role="img" font-family="{FONT}">',
         "<defs>",
         f'<linearGradient id="{gid}bg" x1="0" y1="0" x2="0.45" y2="1">'
         f'<stop offset="0" stop-color="{t["panel"]}"/>'
@@ -266,7 +270,6 @@ def frame(w: int, h: int, t: dict, accent: str, title: str, eyebrow: str) -> lis
         f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="13.5" '
         f'fill="none" stroke="{t["line"]}"/>',
     ]
-    # a faint ground lattice, the same motif as the project illustrations
     for i in range(1, 9):
         y = h - 4 - i * i * 1.15
         if y < h * 0.42:
@@ -286,12 +289,11 @@ def frame(w: int, h: int, t: dict, accent: str, title: str, eyebrow: str) -> lis
 def foot(parts: list[str], w: int, h: int, t: dict, note: str) -> str:
     parts.append(f'<text x="22" y="{h-14}" font-size="9.5" fill="{t["faint"]}" '
                  f'font-family="{MONO}">{esc(note)}</text>')
-    parts.append("</svg>")
     return "\n".join(parts)
 
 
-def card_stats(d: dict, t: dict, w=460, h=250) -> str:
-    p = frame(w, h, t, ACCENT, "Engineering footprint", "github statistics")
+def card_stats(d: dict, t: dict, w=460, h=250, uid="s") -> str:
+    p = frame(w, h, t, ACCENT, "Engineering footprint", "github statistics", uid)
     rows = [
         ("Public project repositories", len(d["repositories"])),
         ("Commits authored", d["commits_owner_total"]),
@@ -300,20 +302,20 @@ def card_stats(d: dict, t: dict, w=460, h=250) -> str:
         ("Repositories licensed", f'{d["repos_licensed"]} of {len(d["repositories"])}'),
         ("Languages in use", len(d["languages"])),
     ]
-    y = 90
+    y = 88
     for label, value in rows:
         p.append(f'<text x="22" y="{y}" font-size="13.5" fill="{t["dim"]}">{esc(label)}</text>')
         p.append(f'<text x="{w-22}" y="{y}" font-size="15" font-weight="700" '
                  f'text-anchor="end" fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>')
-        y += 24
-    span = ""
-    if d["first_commit"]:
-        span = f' · since {d["first_commit"]}'
-    return foot(p, w, h, t, f'from git history{span} · {d["generated_utc"]}')
+        y += 23
+    span = f' · since {d["first_commit"]}' if d["first_commit"] else ""
+    note = (f'git history{span}' if w < 420 else
+            f'from git history{span} · {d["generated_utc"]}')
+    return foot(p, w, h, t, note)
 
 
-def card_languages(d: dict, t: dict, w=460, h=214) -> str:
-    p = frame(w, h, t, "#22C55E", "Most used languages", "by bytes of source")
+def card_languages(d: dict, t: dict, w=460, h=214, uid="l") -> str:
+    p = frame(w, h, t, "#22C55E", "Most used languages", "by bytes of source", uid)
     langs = list(d["languages"].items())
     total = sum(v for _, v in langs) or 1
     shown = langs[:6]
@@ -347,57 +349,12 @@ def card_languages(d: dict, t: dict, w=460, h=214) -> str:
         p.append(f'<text x="{cx + bw/2 - 10}" y="{cy}" font-size="12.5" text-anchor="end" '
                  f'fill="{t["dim"]}" font-family="{MONO}">{pct:.1f}%</text>')
     kb = total / 1024
-    return foot(p, w, h, t,
-                f"{kb:,.0f} KB of source · profile repo and generated files excluded")
+    note = (f"{kb:,.0f} KB · profile repo excluded" if w < 420 else
+            f"{kb:,.0f} KB of source · profile repo and generated files excluded")
+    return foot(p, w, h, t, note)
 
 
-def card_activity(d: dict, t: dict, w=460, h=250, weeks=35) -> str:
-    p = frame(w, h, t, "#0D9488", "Contribution activity", "commits to these repositories")
-    today = dt.date.today()
-    start = today - dt.timedelta(days=today.weekday()) - dt.timedelta(weeks=weeks - 1)
-    counts = {dt.date.fromisoformat(k): v for k, v in d["commits_by_day"].items()}
-    window = sorted(v for k, v in counts.items() if k >= start and v)
-
-    # One 56-commit import day would flatten every ordinary day to the palest
-    # shade, so the scale tops out at the 90th percentile of active days. The
-    # true maximum stays in data/github_cards.json.
-    peak = window[int(0.9 * (len(window) - 1))] if window else 1
-    peak = max(peak, 3)
-
-    cell, gap = 9.0, 2.6
-    x0, y0 = 24.0, 84.0
-    active = 0
-    for wk in range(weeks):
-        for wd in range(7):
-            day = start + dt.timedelta(weeks=wk, days=wd)
-            if day > today:
-                continue
-            n = counts.get(day, 0)
-            active += 1 if n else 0
-            x = x0 + wk * (cell + gap)
-            y = y0 + wd * (cell + gap)
-            box = (f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="2" ')
-            if n == 0:
-                p.append(box + f'fill="{t["grid"]}"/>')
-            else:
-                op = 0.32 + 0.68 * min(1.0, n / peak)
-                p.append(box + f'fill="#14B8A6" opacity="{op:.2f}"/>')
-
-    y = y0 + 7 * (cell + gap) + 26
-    facts = [("Active days", f"{active}"),
-             ("Current streak", f'{d["streak_current"]} d'),
-             ("Longest streak", f'{d["streak_longest"]} d')]
-    for i, (label, value) in enumerate(facts):
-        cx = 24 + i * ((w - 48) / 3)
-        p.append(f'<text x="{cx}" y="{y}" font-size="10" fill="{t["faint"]}" '
-                 f'letter-spacing="0.4">{esc(label.upper())}</text>')
-        p.append(f'<text x="{cx}" y="{y+19}" font-size="16" font-weight="700" '
-                 f'fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>')
-    return foot(p, w, h, t,
-                f'last {weeks} weeks · commits authored by {d["owner"]} · public repos only')
-
-
-def card_activity_months(d: dict, t: dict, w=460, h=262, months=12) -> str:
+def card_activity_months(d: dict, t: dict, w=460, h=262, months=12, uid="m") -> str:
     """Commits per month.
 
     The heatmap variant is honest but reads as near-empty, because this work
@@ -405,7 +362,7 @@ def card_activity_months(d: dict, t: dict, w=460, h=262, months=12) -> str:
     daily trickle, and because private and university work is not here. Monthly
     bars show the same commits without implying idleness on the days between.
     """
-    p = frame(w, h, t, "#0D9488", "Contribution activity", "commits to these repositories")
+    p = frame(w, h, t, "#0D9488", "Contribution activity", "commits to these repositories", uid)
     today = dt.date.today()
     buckets: Counter = Counter()
     for k, v in d["commits_by_day"].items():
@@ -420,8 +377,13 @@ def card_activity_months(d: dict, t: dict, w=460, h=262, months=12) -> str:
     keys.reverse()
     peak = max([buckets.get(k, 0) for k in keys] or [1]) or 1
 
-    x0, y0, base_h = 26.0, 84.0, 86.0
-    slot = (w - 52) / months
+    # On a wide card the three facts sit in a right-hand column, so the bars keep
+    # a sensible aspect instead of being stretched across the whole width.
+    wide = w > 600
+    facts_w = 190 if wide else 0
+    plot_w = w - 52 - facts_w
+    x0, y0, base_h = 26.0, 84.0, (110.0 if wide else 86.0)
+    slot = plot_w / months
     bw = min(22.0, slot - 7)
     for i, k in enumerate(keys):
         n = buckets.get(k, 0)
@@ -434,26 +396,128 @@ def card_activity_months(d: dict, t: dict, w=460, h=262, months=12) -> str:
         if n:
             p.append(f'<text x="{x + bw/2:.1f}" y="{y - 5:.1f}" font-size="9" '
                      f'text-anchor="middle" fill="{t["dim"]}" font-family="{MONO}">{n}</text>')
+        tick = f'{k[2:4]}·{k[5:]}' if slot > 34 else k[5:]
         p.append(f'<text x="{x + bw/2:.1f}" y="{y0 + base_h + 14:.1f}" font-size="8.5" '
                  f'text-anchor="middle" fill="{t["faint"]}" font-family="{MONO}">'
-                 f'{k[2:4]}·{k[5:]}</text>')
+                 f'{tick}</text>')
 
-    yy = y0 + base_h + 40
+    narrow = w < 420
     facts = [("Commits", f'{d["commits_owner_total"]}'),
-             ("Current streak", f'{d["streak_current"]} d'),
-             ("Longest streak", f'{d["streak_longest"]} d')]
-    for i, (label, value) in enumerate(facts):
-        cx = 26 + i * ((w - 52) / 3)
-        p.append(f'<text x="{cx}" y="{yy}" font-size="10" fill="{t["faint"]}" '
-                 f'letter-spacing="0.4">{esc(label.upper())}</text>')
-        p.append(f'<text x="{cx}" y="{yy+19}" font-size="16" font-weight="700" '
-                 f'fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>')
-    return foot(p, w, h, t,
-                f'last {months} months · authored by {d["owner"]} · public repos only')
+             ("Current" if narrow else "Current streak", f'{d["streak_current"]} d'),
+             ("Longest" if narrow else "Longest streak", f'{d["streak_longest"]} d')]
+    if wide:
+        fx = w - facts_w - 4
+        p.append(f'<line x1="{fx - 18}" y1="80" x2="{fx - 18}" y2="{h - 34}" '
+                 f'stroke="{t["line"]}"/>')
+        for i, (label, value) in enumerate(facts):
+            fy = 104 + i * 54
+            p.append(f'<text x="{fx}" y="{fy}" font-size="10" fill="{t["faint"]}" '
+                     f'letter-spacing="0.4">{esc(label.upper())}</text>')
+            p.append(f'<text x="{fx}" y="{fy+24}" font-size="20" font-weight="700" '
+                     f'fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>')
+    else:
+        yy = y0 + base_h + 40
+        for i, (label, value) in enumerate(facts):
+            cx = 26 + i * ((w - 52) / 3)
+            p.append(f'<text x="{cx}" y="{yy}" font-size="10" fill="{t["faint"]}" '
+                     f'letter-spacing="0.4">{esc(label.upper())}</text>')
+            p.append(f'<text x="{cx}" y="{yy+19}" font-size="16" font-weight="700" '
+                     f'fill="{t["text"]}" font-family="{MONO}">{esc(value)}</text>')
+    note = (f'last {months} months · {d["owner"]}' if narrow else
+            f'last {months} months · authored by {d["owner"]} · public repos only')
+    return foot(p, w, h, t, note)
 
 
-CARDS = {"stats": card_stats, "languages": card_languages,
-         "activity": card_activity, "activity-months": card_activity_months}
+
+
+# --------------------------------------------------------------- compositions
+#
+# The three cards ship as one image, not three. A <picture> can swap which file
+# a browser fetches, but it cannot turn a two-column HTML table into one column,
+# so the layout has to live inside the SVG: a 2 + 1 arrangement for a desktop
+# column, the same three cards stacked for a phone. <picture> then picks the
+# composition by viewport width and by theme.
+
+GAP = 12
+FOOT_H = 30
+
+
+def _provenance(d: dict) -> str:
+    first = d["first_commit"] or "?"
+    return (f'{len(d["repositories"])} public repositories · commits authored by '
+            f'{d["owner"]} · {first} to {dt.date.today().isoformat()} · '
+            f'assistant and tooling commits excluded')
+
+
+def _svg(w: int, h: int, t: dict, body: str, title: str, desc: str) -> str:
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" font-family="{FONT}" role="img" '
+        f'aria-labelledby="ttl dsc">\n'
+        f'<title id="ttl">{esc(title)}</title>\n'
+        f'<desc id="dsc">{esc(desc)}</desc>\n'
+        f'<rect width="{w}" height="{h}" fill="none"/>\n'
+        f'{body}\n</svg>\n'
+    )
+
+
+def compose_desktop(d: dict, t: dict, w: int = 860) -> str:
+    """Two cards side by side, one wide card beneath."""
+    col = (w - GAP) // 2
+    top_h, act_h = 250, 262
+    parts = [
+        f'<g transform="translate(0,0)">{card_stats(d, t, col, top_h, "a")}</g>',
+        f'<g transform="translate({col + GAP},0)">'
+        f'{card_languages(d, t, col, top_h, "b")}</g>',
+        f'<g transform="translate(0,{top_h + GAP})">'
+        f'{card_activity_months(d, t, w, act_h, uid="c")}</g>',
+    ]
+    h = top_h + GAP + act_h + FOOT_H
+    parts.append(f'<text x="2" y="{h - 10}" font-size="10" fill="{t["faint"]}" '
+                 f'font-family="{MONO}">{esc(_provenance(d))}</text>')
+    return _svg(w, h, t, "\n".join(parts), "GitHub activity",
+                _alt(d))
+
+
+def compose_mobile(d: dict, t: dict, w: int = 330) -> str:
+    """The same three cards, stacked, drawn for a narrow column."""
+    stack = ((card_stats, "a", 262), (card_languages, "b", 248),
+             (card_activity_months, "c", 268))
+    y, parts = 0, []
+    for fn, uid, hh in stack:
+        parts.append(f'<g transform="translate(0,{y})">{fn(d, t, w, hh, uid=uid)}</g>')
+        y += hh + GAP
+    lines = _provenance(d).split(" · ")
+    for n, line in enumerate(lines):
+        parts.append(f'<text x="2" y="{y + 2 + n * 12}" font-size="9" '
+                     f'fill="{t["faint"]}" font-family="{MONO}">{esc(line)}</text>')
+    h = y + 2 + len(lines) * 12
+    return _svg(w, h, t, "\n".join(parts), "GitHub activity", _alt(d))
+
+
+def _alt(d: dict) -> str:
+    langs = ", ".join(f"{k} {100*v/max(1,sum(d['languages'].values())):.1f}%"
+                      for k, v in list(d["languages"].items())[:4])
+    months = ", ".join(
+        f"{k[2:]} {v}" for k, v in sorted(
+            {m: sum(v for day, v in d["commits_by_day"].items() if day[:7] == m)
+             for m in {day[:7] for day in d["commits_by_day"]}}.items())[-6:])
+    return (
+        f'Three cards generated from the git history of {len(d["repositories"])} public '
+        f'repositories. Engineering footprint: {len(d["repositories"])} repositories, '
+        f'{d["commits_owner_total"]} commits authored by {d["owner"]}, '
+        f'{d["repos_with_ci"]} with CI, {d["release_tags"]} release tags, '
+        f'{d["repos_licensed"]} licensed, {len(d["languages"])} languages. '
+        f'Most used languages by bytes of source: {langs}. '
+        f'Commits per month, most recent six: {months}. '
+        f'Current streak {d["streak_current"]} days, longest {d["streak_longest"]}. '
+        f'Counted from {d["first_commit"]}; assistant and tooling commits excluded; '
+        f'this profile repository excluded from language bytes.'
+    )
+
+
+COMPOSITIONS = {"activity-cards": compose_desktop,
+                "activity-cards-mobile": compose_mobile}
 
 
 def main() -> int:
@@ -471,7 +535,7 @@ def main() -> int:
     pathlib.Path(args.data).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(args.data).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
-    for name, fn in CARDS.items():
+    for name, fn in COMPOSITIONS.items():
         for theme, t in THEMES.items():
             suffix = "" if theme == "dark" else "-light"
             path = out / f"{name}{suffix}.svg"
