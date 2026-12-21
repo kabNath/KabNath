@@ -82,6 +82,19 @@ That is the number to control, and there are two ways to blow it:
 * **Long unbreakable tokens.** Hyphens are line-break opportunities, underscores and slashes
   are not. `insufficient_evidence` in a narrow cell set a ~170 px floor on its own; it is
   now written as prose, and `Prisma / PostgreSQL` carries spaces around the slash.
+* **Ordinary long words.** Less obvious, and the one that actually bit. At 375 px three of
+  the four tables still needed 27–30 px more than their slot. The first guess was oversized
+  badges; shortening them changed the numbers not at all. Probing every cell settled it: the
+  covers shrink to a 28 px floor, and the floor was prose — a cell holding
+  "interchangeable" cannot narrow past 177 px, and two such cells plus GitHub's 13 px cell
+  padding overflow a 309 px slot. Soft hyphens (`U+00AD`) give those words a break
+  opportunity. They are invisible unless the word actually breaks, so desktop is unchanged
+  character for character. 102 of them, placed at syllable boundaries by pyphen (en_GB,
+  four characters minimum either side), never inside code spans, link targets, HTML
+  attributes, or CamelCase product names such as OpenTelemetry and QuantConnect, which would
+  otherwise show a hyphen that is not part of the name. Row minimum widths fell to 261, 263
+  and 253 px. The cost is an invisible character in copied text; find-in-page and screen
+  readers ignore it.
 
 **The measurement error.** Headless Chrome enforces a minimum window width of about 500 px,
 so `--window-size=390,…` silently lays the page out at 485 px and then crops the screenshot
@@ -95,10 +108,35 @@ with `viewport 390×844`, `isMobile`, `deviceScaleFactor 2`. The result at 390 p
 |---|---|---|
 | 390 px viewport | `scrollWidth 390` = viewport | `370/370` on all four, no scroll |
 | 414 px viewport | `scrollWidth 414` = viewport | `394/394` on all four, no scroll |
+| 375 px, on github.com | `scrollWidth 375` = viewport | `309/309` on all four, no scroll |
 
 So the grid squeezes to two ~175 px columns on a phone and the page scrolls vertically only.
 It is cramped — long words wrap hard — but every card, image, badge and link stays reachable,
 which is the stated trade: an excellent desktop presentation for a workable phone one.
+
+## The animations
+
+Twelve loops: eleven covers and the banner, each in a light and a dark variant, all
+960 × 560 (the banner 1600 × 420), 64 frames at 13 fps, a 4.9 s loop that returns to its
+first frame so the repeat is seamless.
+
+They are rendered by `scripts/engine3d.py`, a small software renderer written for this:
+a look-at camera with a fitted focal length and principal point, quads depth-sorted by the
+painter's algorithm, a key light with a fill and a rim term, projected contact shadows
+blurred at full size, and an emissive pass bloomed at quarter size and added back. No
+Blender: the scenes are built from boxes, plates, grids and tubes, and a renderer that only
+has to draw those is faster to direct than a DCC file, reproducible from source, and small
+enough to re-render all twenty-four variants in one command.
+
+Each loop shows that project's own behaviour rather than generic motion — a query crossing
+Boussole's LLM, SQL, retrieval and verifier stages; a Merkle tree building upward in Vidimus
+and a signature closing it; a wavefront crossing CUDA's three matrices, one cell at a time,
+then a block, then a diagonal front. The static `-light` and dark stills are the same
+scene at t = 0, served to `prefers-reduced-motion: reduce`.
+
+`minimize_size=True` folds away frames the encoder judges identical, which is a useful
+check: a loop that survives as 20 frames of 64 was barely moving. That is how the CUDA
+scene was caught and rebuilt.
 
 Hierarchy comes from the grid itself. Paired cards share a row; the project that leads a
 section gets a `colspan="2"` row of its own. Where a section has an odd number of projects,
