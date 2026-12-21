@@ -1,0 +1,76 @@
+name: Refresh activity cards
+
+# Regenerates the three GitHub activity cards from the git history of the eleven
+# project repositories, and commits them only when a number actually changed.
+#
+# No third-party card service and no GitHub API: the script clones the public
+# repositories and reads their history, so this keeps working whether or not
+# someone else's endpoint does. GITHUB_TOKEN is used for nothing but the push.
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"        # Mondays, 04:17 UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/github_cards.py"
+      - ".github/workflows/refresh-cards.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The clones are the slow part and they change little week to week.
+      - name: Restore repository cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/repos
+          key: card-repos-${{ github.run_id }}
+          restore-keys: card-repos-
+
+      - name: Generate the cards
+        run: python3 scripts/github_cards.py --cache .cache/repos --out assets/profile/cards --data data/github_cards.json
+
+      # A card whose only change is its own timestamp is not a change worth a
+      # commit, so the generated time is ignored when deciding.
+      - name: Commit only a real change
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet -- assets/profile/cards data/github_cards.json; then
+            echo "No change at all."
+            exit 0
+          fi
+          substantive=$(git diff -U0 -- assets/profile/cards data/github_cards.json \
+            | grep -E '^[+-][^+-]' \
+            | grep -vE 'generated_utc|UTC<|[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2} UTC' \
+            | wc -l)
+          if [ "$substantive" -eq 0 ]; then
+            echo "Only the timestamp moved; leaving the tree alone."
+            git checkout -- assets/profile/cards data/github_cards.json
+            exit 0
+          fi
+          git add assets/profile/cards data/github_cards.json
+          git commit -m "Refresh the activity cards
+
+          Regenerated from the git history of the eleven project repositories."
+          git push
+
+      - name: Verify the README still passes its own checks
+        run: python3 scripts/check_profile.py --root .

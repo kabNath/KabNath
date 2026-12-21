@@ -346,6 +346,149 @@ A systematic cross-asset allocation system, iterated under out-of-sample discipl
 
 ---
 
+## Tech stack
+
+Grouped by what I use it for. Every entry is something these eleven repositories
+actually contain — a manifest that declares it, source that imports it, or a file
+written in it — not a list of things the role is expected to know. The evidence for
+each is recorded in [`scripts/build_tech_stack.py`](scripts/build_tech_stack.py).
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+
+**LLM Engineering**
+
+![PyTorch](https://img.shields.io/badge/-PyTorch-0EA5E9?style=flat-square&logo=pytorch&logoColor=white) ![Transformers](https://img.shields.io/badge/-Transformers-0EA5E9?style=flat-square&logo=huggingface&logoColor=white) ![PEFT / LoRA](https://img.shields.io/badge/-PEFT%20%2F%20LoRA-0EA5E9?style=flat-square) ![QLoRA · NF4](https://img.shields.io/badge/-QLoRA%20%C2%B7%20NF4-0EA5E9?style=flat-square) ![TRL / GRPO](https://img.shields.io/badge/-TRL%20%2F%20GRPO-0EA5E9?style=flat-square) ![GGUF · llama.cpp](https://img.shields.io/badge/-GGUF%20%C2%B7%20llama.cpp-0EA5E9?style=flat-square) ![ONNX](https://img.shields.io/badge/-ONNX-0EA5E9?style=flat-square&logo=onnx&logoColor=white) ![ONNX Runtime Web](https://img.shields.io/badge/-ONNX%20Runtime%20Web-0EA5E9?style=flat-square) ![Ollama](https://img.shields.io/badge/-Ollama-0EA5E9?style=flat-square&logo=ollama&logoColor=white) ![Gradio](https://img.shields.io/badge/-Gradio-0EA5E9?style=flat-square&logo=gradio&logoColor=white) ![Streamlit](https://img.shields.io/badge/-Streamlit-0EA5E9?style=flat-square&logo=streamlit&logoColor=white)
+
+</td>
+<td width="50%" valign="top">
+
+**Agentic AI**
+
+![LangGraph](https://img.shields.io/badge/-LangGraph-7C3AED?style=flat-square&logo=langchain&logoColor=white) ![LangChain](https://img.shields.io/badge/-LangChain-7C3AED?style=flat-square&logo=langchain&logoColor=white) ![MCP](https://img.shields.io/badge/-MCP-7C3AED?style=flat-square&logo=modelcontextprotocol&logoColor=white) ![Anthropic SDK](https://img.shields.io/badge/-Anthropic%20SDK-7C3AED?style=flat-square&logo=anthropic&logoColor=white) ![OpenAI SDK](https://img.shields.io/badge/-OpenAI%20SDK-7C3AED?style=flat-square) ![Neo4j](https://img.shields.io/badge/-Neo4j-7C3AED?style=flat-square&logo=neo4j&logoColor=white) ![Qdrant](https://img.shields.io/badge/-Qdrant-7C3AED?style=flat-square&logo=qdrant&logoColor=white) ![Chroma](https://img.shields.io/badge/-Chroma-7C3AED?style=flat-square)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Deep Learning**
+
+![PyTorch](https://img.shields.io/badge/-PyTorch-4F46E5?style=flat-square&logo=pytorch&logoColor=white) ![Gymnasium](https://img.shields.io/badge/-Gymnasium-4F46E5?style=flat-square) ![Stable-Baselines3](https://img.shields.io/badge/-Stable--Baselines3-4F46E5?style=flat-square) ![NumPy](https://img.shields.io/badge/-NumPy-4F46E5?style=flat-square&logo=numpy&logoColor=white) ![SciPy](https://img.shields.io/badge/-SciPy-4F46E5?style=flat-square&logo=scipy&logoColor=white)
+
+</td>
+<td width="50%" valign="top">
+
+**GPU Computing**
+
+![CUDA C++](https://img.shields.io/badge/-CUDA%20C%2B%2B-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![cuBLAS](https://img.shields.io/badge/-cuBLAS-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![cuSolver](https://img.shields.io/badge/-cuSolver-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![Nsight Compute](https://img.shields.io/badge/-Nsight%20Compute-22C55E?style=flat-square&logo=nvidia&logoColor=white) ![CuPy](https://img.shields.io/badge/-CuPy-22C55E?style=flat-square) ![C++](https://img.shields.io/badge/-C%2B%2B-22C55E?style=flat-square&logo=cplusplus&logoColor=white)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**MLOps**
+
+![Docker](https://img.shields.io/badge/-Docker-0D9488?style=flat-square&logo=docker&logoColor=white) ![Compose](https://img.shields.io/badge/-Compose-0D9488?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/-Kubernetes-0D9488?style=flat-square&logo=kubernetes&logoColor=white) ![Helm](https://img.shields.io/badge/-Helm-0D9488?style=flat-square&logo=helm&logoColor=white) ![Terraform](https://img.shields.io/badge/-Terraform-0D9488?style=flat-square&logo=terraform&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/-GitHub%20Actions-0D9488?style=flat-square&logo=githubactions&logoColor=white) ![MLflow](https://img.shields.io/badge/-MLflow-0D9488?style=flat-square&logo=mlflow&logoColor=white) ![pytest](https://img.shields.io/badge/-pytest-0D9488?style=flat-square&logo=pytest&logoColor=white) ![Ruff](https://img.shields.io/badge/-Ruff-0D9488?style=flat-square&logo=ruff&logoColor=white) ![mypy](https://img.shields.io/badge/-mypy-0D9488?style=flat-square) ![pre-commit](https://img.shields.io/badge/-pre--commit-0D9488?style=flat-square&logo=precommit&logoColor=white)
+
+</td>
+<td width="50%" valign="top">
+
+**Observability**
+
+![OpenTelemetry](https://img.shields.io/badge/-OpenTelemetry-D97706?style=flat-square&logo=opentelemetry&logoColor=white) ![Prometheus](https://img.shields.io/badge/-Prometheus-D97706?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/-Grafana-D97706?style=flat-square&logo=grafana&logoColor=white)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Software Engineering**
+
+![Python](https://img.shields.io/badge/-Python-2563EB?style=flat-square&logo=python&logoColor=white) ![TypeScript](https://img.shields.io/badge/-TypeScript-2563EB?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/-React-2563EB?style=flat-square&logo=react&logoColor=white) ![Next.js](https://img.shields.io/badge/-Next.js-2563EB?style=flat-square&logo=nextdotjs&logoColor=white) ![Node.js](https://img.shields.io/badge/-Node.js-2563EB?style=flat-square&logo=nodedotjs&logoColor=white) ![FastAPI](https://img.shields.io/badge/-FastAPI-2563EB?style=flat-square&logo=fastapi&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/-PostgreSQL-2563EB?style=flat-square&logo=postgresql&logoColor=white) ![Prisma](https://img.shields.io/badge/-Prisma-2563EB?style=flat-square&logo=prisma&logoColor=white) ![DuckDB](https://img.shields.io/badge/-DuckDB-2563EB?style=flat-square&logo=duckdb&logoColor=white) ![Pydantic](https://img.shields.io/badge/-Pydantic-2563EB?style=flat-square&logo=pydantic&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/-Tailwind%20CSS-2563EB?style=flat-square&logo=tailwindcss&logoColor=white) ![Vitest](https://img.shields.io/badge/-Vitest-2563EB?style=flat-square&logo=vitest&logoColor=white) ![Bash](https://img.shields.io/badge/-Bash-2563EB?style=flat-square&logo=gnubash&logoColor=white) ![PowerShell](https://img.shields.io/badge/-PowerShell-2563EB?style=flat-square)
+
+</td>
+<td width="50%" valign="top">
+
+**Scientific Computing**
+
+![Sionna](https://img.shields.io/badge/-Sionna-0891B2?style=flat-square) ![NumPy](https://img.shields.io/badge/-NumPy-0891B2?style=flat-square&logo=numpy&logoColor=white) ![SciPy](https://img.shields.io/badge/-SciPy-0891B2?style=flat-square&logo=scipy&logoColor=white) ![pandas](https://img.shields.io/badge/-pandas-0891B2?style=flat-square&logo=pandas&logoColor=white) ![Matplotlib](https://img.shields.io/badge/-Matplotlib-0891B2?style=flat-square)
+
+</td>
+</tr>
+</table>
+
+---
+
+## Research & engineering interests
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+
+**LLM engineering.** Getting small open models to do specific work reliably:
+supervised fine-tuning and preference methods, quantisation down to 4 bits, and
+inference that runs where the data already is rather than behind an API.
+
+**Agentic systems.** Bounded state machines over free-running loops. Tool budgets,
+retrieval that can be traced back to a clause, and a verifier between the model and
+the answer.
+
+**AI assurance.** The part that decides whether any of the above can be trusted:
+tamper-evident traces, calibrated metrics with intervals, pre-registered protocols,
+and attestations a third party can check without taking my word for it.
+
+**GPU computing.** Writing the kernel rather than calling one — shared-memory
+tiling, numerical stability in mixed precision, and profiling that says where the
+time actually went.
+
+</td>
+<td width="50%" valign="top">
+
+**Distributed learning.** Federated training under non-IID data: what aggregation
+costs in accuracy, what it buys in privacy, and how to measure both honestly rather
+than reporting the run that worked.
+
+**AI-native wireless.** Learned components inside the physical and MAC layers —
+channel estimation, link adaptation, CSI compression — held to the same standard as
+the signal-processing baselines they are meant to replace.
+
+**Non-terrestrial networks.** UAV and satellite links as a resource-allocation
+problem: trajectories, reconfigurable surfaces, and multi-agent policies for
+coverage that has to work when the ground infrastructure does not.
+
+**Quantitative ML.** Decision systems under non-stationarity, where the hard part is
+not the model but knowing when it has stopped working — regime detection, execution
+cost, and out-of-sample discipline.
+
+</td>
+</tr>
+</table>
+
+---
+
+## GitHub activity
+
+Generated from the git history of the eleven repositories by
+[`scripts/github_cards.py`](scripts/github_cards.py) and refreshed weekly by
+[a workflow](.github/workflows/refresh-cards.yml) — no third-party card service, so
+nothing here breaks when someone else's API changes. Commit counts cover the
+identities listed in that script and exclude assistant and tooling commits; language
+bytes exclude this profile repository, whose Python generates illustrations and whose
+WebP files are output, not evidence. Every figure is written to
+[`data/github_cards.json`](data/github_cards.json) with the commit each repository
+was measured at.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/cards/stats.svg"><img src="assets/profile/cards/stats-light.svg" width="100%" alt="Engineering footprint: repositories, commits authored, CI coverage, release tags, licences and languages in use"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/cards/languages.svg"><img src="assets/profile/cards/languages-light.svg" width="100%" alt="Most used languages by bytes of source, led by Python and TypeScript"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile/cards/activity-months.svg"><img src="assets/profile/cards/activity-months-light.svg" width="100%" alt="Commits per month over the last twelve months, with current and longest streak"></picture>
+
+---
+
 ## Research
 
 PhD candidate at **National Taipei University of Technology**. Ten peer-reviewed public­a­tions, eight in IEEE venues, on multi-agent and federated deep rein­force­ment learning for UAV-assisted, RIS-assisted and space–air–ground integrated networks. Member of the NVIDIA 6G Developer Program.

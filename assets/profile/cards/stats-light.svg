@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 460 250" role="img" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,'Liberation Sans',sans-serif">
+<defs>
+<linearGradient id="g39215bg" x1="0" y1="0" x2="0.45" y2="1"><stop offset="0" stop-color="#F4F7FC"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+<radialGradient id="g39215gl" cx="0.08" cy="0.04" r="0.9"><stop offset="0" stop-color="#4F46E5" stop-opacity="0.22"/><stop offset="1" stop-color="#4F46E5" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="460" height="250" rx="14" fill="url(#g39215bg)"/>
+<rect width="460" height="250" rx="14" fill="url(#g39215gl)"/>
+<rect x="0.5" y="0.5" width="459" height="249" rx="13.5" fill="none" stroke="#D7DFED"/>
+<line x1="14" y1="244.8" x2="446" y2="244.8" stroke="#E3E9F4" stroke-width="1" opacity="0.45"/>
+<line x1="14" y1="241.4" x2="446" y2="241.4" stroke="#E3E9F4" stroke-width="1" opacity="0.40"/>
+<line x1="14" y1="235.7" x2="446" y2="235.7" stroke="#E3E9F4" stroke-width="1" opacity="0.35"/>
+<line x1="14" y1="227.6" x2="446" y2="227.6" stroke="#E3E9F4" stroke-width="1" opacity="0.30"/>
+<line x1="14" y1="217.2" x2="446" y2="217.2" stroke="#E3E9F4" stroke-width="1" opacity="0.25"/>
+<line x1="14" y1="204.6" x2="446" y2="204.6" stroke="#E3E9F4" stroke-width="1" opacity="0.20"/>
+<line x1="14" y1="189.7" x2="446" y2="189.7" stroke="#E3E9F4" stroke-width="1" opacity="0.15"/>
+<line x1="14" y1="172.4" x2="446" y2="172.4" stroke="#E3E9F4" stroke-width="1" opacity="0.10"/>
+<text x="22" y="30" font-size="10" letter-spacing="1.6" fill="#4F46E5" font-weight="600">GITHUB STATISTICS</text>
+<text x="22" y="52" font-size="18" font-weight="700" fill="#16233B">Engineering footprint</text>
+<line x1="22" y1="64" x2="438" y2="64" stroke="#D7DFED"/>
+<text x="22" y="90" font-size="13.5" fill="#51607D">Public project repositories</text>
+<text x="438" y="90" font-size="15" font-weight="700" text-anchor="end" fill="#16233B" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">11</text>
+<text x="22" y="114" font-size="13.5" fill="#51607D">Commits authored</text>
+<text x="438" y="114" font-size="15" font-weight="700" text-anchor="end" fill="#16233B" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">195</text>
+<text x="22" y="138" font-size="13.5" fill="#51607D">Repositories with CI</text>
+<text x="438" y="138" font-size="15" font-weight="700" text-anchor="end" fill="#16233B" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">10 of 11</text>
+<text x="22" y="162" font-size="13.5" fill="#51607D">Release tags published</text>
+<text x="438" y="162" font-size="15" font-weight="700" text-anchor="end" fill="#16233B" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">7</text>
+<text x="22" y="186" font-size="13.5" fill="#51607D">Repositories licensed</text>
+<text x="438" y="186" font-size="15" font-weight="700" text-anchor="end" fill="#16233B" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">11 of 11</text>
+<text x="22" y="210" font-size="13.5" fill="#51607D">Languages in use</text>
+<text x="438" y="210" font-size="15" font-weight="700" text-anchor="end" fill="#16233B" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">12</text>
+<text x="22" y="236" font-size="9.5" fill="#8A99B5" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">from git history · since 2026-05-14 · 2026-12-21 06:40 UTC</text>
+</svg>

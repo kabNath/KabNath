@@ -1,0 +1,163 @@
+{
+  "generated_utc": "2026-12-21 06:40 UTC",
+  "owner": "kabNath",
+  "repositories": [
+    {
+      "repo": "boussole-assistant-ventes",
+      "head": "d81beeb",
+      "commits_owner": 1,
+      "tags": [
+        "v0.1.0",
+        "v0.1.1"
+      ],
+      "workflows": 3,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "vidimus",
+      "head": "41e45d5",
+      "commits_owner": 30,
+      "tags": [],
+      "workflows": 1,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "spec-conformance-agentic",
+      "head": "e828cb4",
+      "commits_owner": 85,
+      "tags": [
+        "prereg-v2"
+      ],
+      "workflows": 3,
+      "licensed": true,
+      "top_language": "TypeScript"
+    },
+    {
+      "repo": "gpu-accelerated-ai-ran-phy-lab",
+      "head": "8eff179",
+      "commits_owner": 20,
+      "tags": [
+        "v0.1.0"
+      ],
+      "workflows": 2,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "cuda-phy-channel-estimation",
+      "head": "5126886",
+      "commits_owner": 8,
+      "tags": [],
+      "workflows": 2,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "sionna-link-adaptation-drl",
+      "head": "36350dc",
+      "commits_owner": 3,
+      "tags": [],
+      "workflows": 1,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "federated-csi-feedback",
+      "head": "7119ab4",
+      "commits_owner": 11,
+      "tags": [
+        "v0.1.0"
+      ],
+      "workflows": 2,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "Camoe",
+      "head": "62c9ad1",
+      "commits_owner": 15,
+      "tags": [
+        "v0.1.0"
+      ],
+      "workflows": 2,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "frix-project",
+      "head": "f251499",
+      "commits_owner": 10,
+      "tags": [
+        "v0.1.0"
+      ],
+      "workflows": 2,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "Market-regime-engine",
+      "head": "9366d16",
+      "commits_owner": 10,
+      "tags": [],
+      "workflows": 1,
+      "licensed": true,
+      "top_language": "Python"
+    },
+    {
+      "repo": "AI-Capital",
+      "head": "37a2691",
+      "commits_owner": 2,
+      "tags": [],
+      "workflows": 0,
+      "licensed": true,
+      "top_language": "Python"
+    }
+  ],
+  "languages": {
+    "Python": 1968657,
+    "TypeScript": 389038,
+    "HTML": 206545,
+    "JavaScript": 174330,
+    "Shell": 67416,
+    "PowerShell": 45307,
+    "CUDA": 15674,
+    "CSS": 12356,
+    "Dockerfile": 10383,
+    "SQL": 8623,
+    "HCL": 6964,
+    "Makefile": 3220
+  },
+  "commits_by_day": {
+    "2026-05-14": 4,
+    "2026-05-15": 8,
+    "2026-05-17": 11,
+    "2026-05-28": 2,
+    "2026-06-01": 2,
+    "2026-06-10": 9,
+    "2026-06-12": 15,
+    "2026-06-21": 1,
+    "2026-07-03": 18,
+    "2026-07-08": 4,
+    "2026-10-06": 56,
+    "2026-10-19": 26,
+    "2026-12-15": 30,
+    "2026-12-16": 4,
+    "2026-12-21": 5
+  },
+  "commits_owner_total": 195,
+  "commits_other_authors": {
+    "noreply@anthropic.com": 59,
+    "kabnath@users.noreply.github.com": 25,
+    "boussole@local": 4
+  },
+  "first_commit": "2026-05-14",
+  "streak_current": 1,
+  "streak_longest": 2,
+  "busiest_day": "2026-10-06",
+  "busiest_count": 56,
+  "release_tags": 7,
+  "repos_with_ci": 10,
+  "repos_licensed": 11
+}
