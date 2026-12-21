@@ -95,6 +95,8 @@ class Camera:
         for q in scene.quads:
             pts.append(q.v)
         for ln in scene.lines:
+            if len(ln) > 5 and ln[5] is False:      # backdrop, excluded from the fit
+                continue
             pts.append(np.asarray(ln[0]))
         for sp in scene.sprites:
             pts.append(sp[0][None, :])
@@ -153,9 +155,12 @@ class Scene:
         v = np.array([[x, y, z], [x + dx, y, z], [x + dx, y + dy, z], [x, y + dy, z]], float)
         self.quads.append(Quad(v, color, emissive, alpha, edge, False, unlit))
 
-    def grid(self, pos, size, nx, ny, color, *, alpha=0.3, width=1.0, fade=True):
-        """A ground lattice. Segments fade with distance from the centre so the floor
-        dissolves instead of ending in a hard rectangle."""
+    def grid(self, pos, size, nx, ny, color, *, alpha=0.3, width=1.0, fade=True,
+             in_fit=True):
+        """A ground lattice. in_fit=False keeps it out of Camera.fit's bounding box:
+        a backdrop that is deliberately larger than the subject should not decide
+        how the subject is framed. Segments fade with distance from the centre so the
+        floor dissolves instead of ending in a hard rectangle."""
         x, y, z = pos
         dx, dy = size
         cx, cy = x + dx / 2, y + dy / 2
@@ -163,7 +168,7 @@ class Scene:
 
         def seg(a, b):
             if not fade:
-                self.lines.append((np.array([a, b]), color, width, alpha, 0.0))
+                self.lines.append((np.array([a, b]), color, width, alpha, 0.0, in_fit))
                 return
             steps = 12
             pa, pb = np.array(a, float), np.array(b, float)
@@ -174,7 +179,7 @@ class Scene:
                 r = math.hypot(m[0] - cx, m[1] - cy) / rmax
                 a_ = alpha * max(0.0, 1.0 - r ** 2.2)
                 if a_ > 0.012:
-                    self.lines.append((np.array([s0, s1]), color, width, a_, 0.0))
+                    self.lines.append((np.array([s0, s1]), color, width, a_, 0.0, in_fit))
 
         for i in range(nx + 1):
             xx = x + dx * i / nx
@@ -221,7 +226,7 @@ def _shade(n: np.ndarray, base, to_cam: np.ndarray, rim_col):
 
 
 def render(scene: Scene, cam: Camera, *, dark=True, bg_accent=CYAN, ground_z=0.0,
-           bloom=0.85, vignette=0.30) -> np.ndarray:
+           bloom=0.85, vignette=0.30, paper=False) -> np.ndarray:
     W, H = cam.width, cam.height
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     cr = cairo.Context(surf)
@@ -229,21 +234,28 @@ def render(scene: Scene, cam: Camera, *, dark=True, bg_accent=CYAN, ground_z=0.0
     ec = cairo.Context(em_surf)
 
     # ---- background ---------------------------------------------------
-    if dark:
-        top, bot = hx("#0B1228"), hx("#070C1C")
+    # paper: a flat white field, for a banner that has to sit on a white page
+    # without reading as a tinted slab pasted onto it.
+    if paper and not dark:
+        cr.set_source_rgb(1, 1, 1)
+        cr.paint()
+        vignette = 0.0
     else:
-        top, bot = hx("#F4F8FE"), hx("#D6DFEE")
-    g = cairo.LinearGradient(0, 0, W * 0.35, H)
-    g.add_color_stop_rgb(0, *top)
-    g.add_color_stop_rgb(1, *bot)
-    cr.set_source(g)
-    cr.paint()
-    rg = cairo.RadialGradient(W * 0.62, H * 0.16, 10, W * 0.62, H * 0.16, W * 0.78)
-    a0 = 0.30 if dark else 0.26
-    rg.add_color_stop_rgba(0, *bg_accent, a0)
-    rg.add_color_stop_rgba(1, *bg_accent, 0.0)
-    cr.set_source(rg)
-    cr.paint()
+        if dark:
+            top, bot = hx("#0B1228"), hx("#070C1C")
+        else:
+            top, bot = hx("#F4F8FE"), hx("#D6DFEE")
+        g = cairo.LinearGradient(0, 0, W * 0.35, H)
+        g.add_color_stop_rgb(0, *top)
+        g.add_color_stop_rgb(1, *bot)
+        cr.set_source(g)
+        cr.paint()
+        rg = cairo.RadialGradient(W * 0.62, H * 0.16, 10, W * 0.62, H * 0.16, W * 0.78)
+        a0 = 0.30 if dark else 0.26
+        rg.add_color_stop_rgba(0, *bg_accent, a0)
+        rg.add_color_stop_rgba(1, *bg_accent, 0.0)
+        cr.set_source(rg)
+        cr.paint()
 
     rim_col = WHITE if dark else bg_accent
 
@@ -325,7 +337,7 @@ def render(scene: Scene, cam: Camera, *, dark=True, bg_accent=CYAN, ground_z=0.0
                 ec.fill()
 
         elif kind == "l":
-            pts3, color, width, alpha, glow = obj   # type: ignore[misc]
+            pts3, color, width, alpha, glow = obj[:5]   # a 6th slot may carry the fit flag
             pts, _ = cam.project(np.asarray(pts3))
             cr.set_line_width(width)
             cr.set_line_cap(cairo.LINE_CAP_ROUND)

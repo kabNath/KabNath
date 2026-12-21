@@ -1,16 +1,24 @@
 <div align="center">
 
+# Wendenda Nathanael Kaboré
+
 <picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/profile/hero.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/profile/hero-light.webp"><source media="(prefers-color-scheme: dark)" srcset="assets/profile/hero-anim.webp"><img src="assets/profile/hero-anim-light.webp" width="100%" alt="Wendenda Nathanael Kaboré — AI Engineer and Researcher. An isometric diagram running left to right: datasets feeding a model, an agent routing to tools with a Merkle-tree attestation beneath it, and a GPU die feeding a stack of deployed services, over a faint lattice of wireless masts."></picture>
 
-# Wendenda Nathanael Kaboré
+**AI Engineer &amp; Researcher**
+
+`LLM & Agentic Systems` · `GPU Computing` · `ML Systems` · `AI-Native Wireless`
+
+From research and model training to evaluation, deployment and observability.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?logo=linkedin&logoColor=white&style=for-the-badge)](https://www.linkedin.com/in/wendenda-nathanael-kabore-87b7b3272/)
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?logo=huggingface&logoColor=black&style=for-the-badge)](https://huggingface.co/Nathan226)
+[![ORCID](https://img.shields.io/badge/ORCID-A6CE39?logo=orcid&logoColor=white&style=for-the-badge)](https://orcid.org/0009-0006-8255-8711)
+[![Taipei](https://img.shields.io/badge/Taipei,_Taiwan-EF4444?logo=googlemaps&logoColor=white&style=for-the-badge)](https://www.google.com/maps/place/Taipei)
 
 </div>
 
-**AI Engineer & Researcher** - LLM & agentic systems · GPU computing · ML systems · AI-native wireless
-
-I train, evaluate, optimise and ship AI systems end to end, and I publish the evidence that says how well they work.
-
-[Hugging Face](https://huggingface.co/Nathan226) · [ORCID](https://orcid.org/0009-0006-8255-8711) · [LinkedIn](https://www.linkedin.com/in/wendenda-nathanael-kabore-87b7b3272/) · PhD candidate, National Taipei University of Technology · Taipei, Taiwan
+PhD candidate at **National Taipei University of Technology**. I train, evaluate, optimise and ship
+AI systems end to end, and I publish the evidence that says how well they work.
 
 **Run my work in your browser, nothing to install —** [text-to-SQL inference](https://huggingface.co/spaces/Nathan226/Boussole-Demo) · [OFDM channel estimation](https://huggingface.co/spaces/Nathan226/airan-ofdm-static) · [federated CSI compression](https://huggingface.co/spaces/Nathan226/federated-csi-static) · [channel-aware routing](https://huggingface.co/spaces/Nathan226/camoe-static) · [execution cost](https://huggingface.co/spaces/Nathan226/frix-static)
 
